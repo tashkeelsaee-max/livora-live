@@ -5,104 +5,231 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#180d2b">
-<title>LIVORA</title>
+<title>LIVORA - Login</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
 body{
  font-family:Arial,sans-serif;
- background:#180d2b;color:white;
+ background:#180d2b;
+ color:white;
 }
 .screen{
- position:fixed;inset:0;width:100%;height:100%;
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
 }
-#splash{z-index:10;background:#f7dafa}
-#splash img{width:100%;height:100%;object-fit:cover}
 
+/* OPENING SCREEN */
+#splash{
+ z-index:10;
+ background:#f7dafa;
+}
+#splash img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+/* LOGIN SCREEN */
 #login{
- display:none;overflow-y:auto;
+ display:none;
+ overflow-y:auto;
  padding:55px 6% 30px;
  background:
  radial-gradient(ellipse at 10% 10%,#b94ac6,transparent 45%),
  radial-gradient(ellipse at 90% 50%,#3869bb,transparent 45%),
  linear-gradient(145deg,#21102f,#100d20);
 }
-.help{position:absolute;right:7%;top:35px;color:white}
-.brand-area{margin-top:55px}
-.brand-logo{width:95px;height:95px;object-fit:contain}
-.brand-name{font-size:35px;font-weight:900;letter-spacing:2px}
-.tagline{font-size:14px;color:#eadcf8;margin-top:7px}
+.help{
+ position:absolute;
+ right:7%;
+ top:35px;
+ color:white;
+ font-size:15px;
+}
+.brand-area{
+ margin-top:55px;
+}
+.brand-logo{
+ width:95px;
+ height:95px;
+ object-fit:contain;
+}
+.brand-name{
+ font-size:35px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+.tagline{
+ font-size:14px;
+ color:#eadcf8;
+ margin-top:7px;
+}
 
-.login-options{margin-top:45px}
+/* LOGIN BUTTONS */
+.login-options{
+ margin-top:45px;
+}
 .login-btn{
- position:relative;width:100%;height:62px;
- border:0;border-radius:40px;background:#fff;
- color:#17131c;font-size:16px;font-weight:bold;
- display:flex;align-items:center;justify-content:center;
- margin-bottom:14px;cursor:pointer;
-}
-.login-btn img{
- position:absolute;left:22px;
- width:29px;height:29px;object-fit:contain;
-}
-.divider{
- display:flex;align-items:center;gap:12px;
- color:#ddd0e8;font-size:12px;margin:32px 0 20px;
-}
-.divider:before,.divider:after{
- content:"";height:1px;background:#ffffff55;flex:1;
-}
-.other-methods{
- display:flex;justify-content:center;gap:22px;
-}
-.method{
- width:62px;height:62px;border:0;border-radius:50%;
- background:white;display:grid;place-items:center;
+ position:relative;
+ width:100%;
+ height:62px;
+ border:0;
+ border-radius:40px;
+ background:white;
+ color:#17131c;
+ font-size:16px;
+ font-weight:bold;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin-bottom:14px;
  cursor:pointer;
 }
-.method img{width:29px;height:29px;object-fit:contain}
-.method span{font-size:25px;color:#49365c}
-.terms{
- text-align:center;font-size:12px;
- color:#eee0f5;line-height:1.8;margin-top:35px;
+.login-btn img{
+ position:absolute;
+ left:22px;
+ width:29px;
+ height:29px;
+ object-fit:contain;
 }
-.terms a{color:#c9b5ff}
+
+/* DIVIDER */
+.divider{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ color:#ddd0e8;
+ font-size:12px;
+ margin:32px 0 20px;
+}
+.divider:before,
+.divider:after{
+ content:"";
+ height:1px;
+ background:#ffffff55;
+ flex:1;
+}
+
+/* ONLY TIKTOK AND MOBILE */
+.other-methods{
+ display:flex;
+ justify-content:center;
+ gap:28px;
+}
+.method{
+ width:65px;
+ height:65px;
+ border:0;
+ border-radius:50%;
+ background:white;
+ display:grid;
+ place-items:center;
+ cursor:pointer;
+}
+.method img{
+ width:31px;
+ height:31px;
+ object-fit:contain;
+}
+
+/* TERMS TEXT */
+.terms{
+ text-align:center;
+ font-size:12px;
+ color:#eee0f5;
+ line-height:1.8;
+ margin-top:35px;
+}
+.terms a{
+ color:#c9b5ff;
+}
 
 /* TERMS POPUP */
 #termsModal{
- display:none;position:fixed;inset:0;
- z-index:30;background:#0009;
- align-items:center;justify-content:center;
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:30;
+ background:#0009;
+ align-items:center;
+ justify-content:center;
  padding:20px;
 }
 .modal{
- width:100%;max-width:430px;
- background:white;color:#24232a;
- border-radius:24px;overflow:hidden;
+ width:100%;
+ max-width:430px;
+ background:white;
+ color:#24232a;
+ border-radius:24px;
+ overflow:hidden;
  text-align:center;
  box-shadow:0 10px 40px #0005;
 }
-.modal-content{padding:28px 20px 24px}
-.modal h2{font-size:22px;margin-bottom:24px}
-.modal p{font-size:15px;line-height:1.6;color:#555}
-.modal-links{margin-top:12px;font-size:13px}
-.modal-links a{color:#6268d9}
-.modal-actions{display:flex;border-top:1px solid #eee}
-.modal-actions button{
- width:50%;height:65px;border:0;background:white;
- font-size:18px;cursor:pointer;
+.modal-content{
+ padding:28px 20px 24px;
 }
-.cancel{color:#777;border-right:1px solid #eee!important}
-.accept{color:#5963dd;font-weight:bold}
+.modal h2{
+ font-size:22px;
+ margin-bottom:24px;
+}
+.modal p{
+ font-size:15px;
+ line-height:1.6;
+ color:#555;
+}
+.modal-links{
+ margin-top:12px;
+ font-size:13px;
+}
+.modal-links a{
+ color:#6268d9;
+}
+.modal-actions{
+ display:flex;
+ border-top:1px solid #eee;
+}
+.modal-actions button{
+ width:50%;
+ height:65px;
+ border:0;
+ background:white;
+ font-size:18px;
+ cursor:pointer;
+}
+.cancel{
+ color:#777;
+ border-right:1px solid #eee!important;
+}
+.accept{
+ color:#5963dd;
+ font-weight:bold;
+}
+
+@media(min-width:700px){
+ #login{
+  max-width:500px;
+  left:50%;
+  transform:translateX(-50%);
+ }
+}
 </style>
 </head>
 
 <body>
 
+<!-- 5 SECOND OPENING -->
 <div id="splash" class="screen">
- <img src="openit.png" alt="LIVORA">
+ <img src="openit.png" alt="LIVORA Opening">
 </div>
 
+<!-- LOGIN SCREEN -->
 <div id="login" class="screen">
 
  <div class="help">Need Help?</div>
@@ -115,16 +242,19 @@ body{
 
  <div class="login-options">
 
+  <!-- GOOGLE -->
   <button class="login-btn" onclick="showTerms('Google')">
    <img src="google.jpg" alt="Google">
    Log in with Google
   </button>
 
+  <!-- FACEBOOK -->
   <button class="login-btn" onclick="showTerms('Facebook')">
    <img src="facebook.png" alt="Facebook">
    Log in with Facebook
   </button>
 
+  <!-- INSTAGRAM -->
   <button class="login-btn" onclick="showTerms('Instagram')">
    <img src="Instagram.jpg" alt="Instagram">
    Log in with Instagram
@@ -132,6 +262,7 @@ body{
 
   <div class="divider">More Login Methods</div>
 
+  <!-- ONLY TWO OPTIONS -->
   <div class="other-methods">
 
    <button class="method" onclick="showTerms('TikTok')">
@@ -139,85 +270,118 @@ body{
    </button>
 
    <button class="method" onclick="showTerms('Phone')">
-    <span>▣</span>
-   </button>
-
-   <button class="method" onclick="showTerms('User ID')">
-    <span>♟</span>
-   </button>
-
-   <button class="method" onclick="showTerms('Email')">
-    <span>✉</span>
+    <img src="mobilelogo.png" alt="Mobile Login">
    </button>
 
   </div>
+
  </div>
 
  <div class="terms">
   Logging in confirms you're 18+ and have read and agreed
   <br>
-  <a href="#">LIVORA Terms of Service</a>
+  <a href="#" onclick="openPolicy('Terms of Service');return false">
+   LIVORA Terms of Service
+  </a>
   &nbsp; And &nbsp;
-  <a href="#">Privacy Policy</a>
+  <a href="#" onclick="openPolicy('Privacy Policy');return false">
+   Privacy Policy
+  </a>
  </div>
+
 </div>
 
-<!-- TERMS ACCEPT / CANCEL POPUP -->
+<!-- ACCEPT / CANCEL POPUP -->
 <div id="termsModal">
+
  <div class="modal">
+
   <div class="modal-content">
    <h2>Terms of Service</h2>
+
    <p>
-    Welcome to LIVORA! Before continuing, please read
-    and agree to our Terms of Service and Privacy Policy.
-    By accepting, you confirm that you are 18 years or older.
+    Welcome to LIVORA! Please read and agree to
+    our Terms of Service and Privacy Policy.
+    By accepting, you confirm that you are
+    18 years or older.
    </p>
+
    <div class="modal-links">
-    <a href="#" onclick="openPolicy('Terms of Service');return false">Terms of Service</a>
+    <a href="#" onclick="openPolicy('Terms of Service');return false">
+     Terms of Service
+    </a>
     &nbsp; and &nbsp;
-    <a href="#" onclick="openPolicy('Privacy Policy');return false">Privacy Policy</a>
+    <a href="#" onclick="openPolicy('Privacy Policy');return false">
+     Privacy Policy
+    </a>
    </div>
   </div>
 
   <div class="modal-actions">
-   <button class="cancel" onclick="cancelTerms()">Cancel</button>
-   <button class="accept" onclick="acceptTerms()">Accept</button>
+   <button class="cancel" onclick="cancelTerms()">
+    Cancel
+   </button>
+
+   <button class="accept" onclick="acceptTerms()">
+    Accept
+   </button>
   </div>
+
  </div>
 </div>
 
 <script>
-let selectedMethod="";
 
-window.addEventListener("load",()=>{
- setTimeout(()=>{
+/* 5 SECOND SPLASH */
+window.addEventListener("load",function(){
+
+ setTimeout(function(){
   document.getElementById("splash").style.display="none";
   document.getElementById("login").style.display="block";
  },5000);
+
 });
 
+/* LOGIN METHOD */
+let selectedMethod="";
+
 function showTerms(method){
+
  selectedMethod=method;
+
  document.getElementById("termsModal").style.display="flex";
+
 }
 
+/* CANCEL */
 function cancelTerms(){
+
  document.getElementById("termsModal").style.display="none";
+
  selectedMethod="";
+
 }
 
+/* ACCEPT */
 function acceptTerms(){
+
  document.getElementById("termsModal").style.display="none";
 
  alert(
-  "Terms accepted! "+selectedMethod+
-  " authentication will be connected in the next step."
+  "Terms accepted! "+
+  selectedMethod+
+  " authentication will be connected soon."
  );
+
 }
 
+/* POLICIES */
 function openPolicy(type){
- alert(type+" page will be added in the next step.");
+
+ alert(type+" page will be added soon.");
+
 }
+
 </script>
 
 </body>
