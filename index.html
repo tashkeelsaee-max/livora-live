@@ -8,16 +8,14 @@
 <title>LIVORA - Login</title>
 
 <style>
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box}
+
 body{
  font-family:Arial,sans-serif;
  background:#180d2b;
  color:white;
 }
+
 .screen{
  position:fixed;
  inset:0;
@@ -25,7 +23,7 @@ body{
  height:100%;
 }
 
-/* OPENING SCREEN */
+/* SPLASH SCREEN */
 #splash{
  z-index:10;
  background:#f7dafa;
@@ -46,6 +44,7 @@ body{
  radial-gradient(ellipse at 90% 50%,#3869bb,transparent 45%),
  linear-gradient(145deg,#21102f,#100d20);
 }
+
 .help{
  position:absolute;
  right:7%;
@@ -53,29 +52,34 @@ body{
  color:white;
  font-size:15px;
 }
+
 .brand-area{
  margin-top:55px;
 }
+
 .brand-logo{
  width:95px;
  height:95px;
  object-fit:contain;
 }
+
 .brand-name{
  font-size:35px;
  font-weight:900;
  letter-spacing:2px;
 }
+
 .tagline{
  font-size:14px;
  color:#eadcf8;
  margin-top:7px;
 }
 
-/* LOGIN BUTTONS */
+/* MAIN LOGIN BUTTONS */
 .login-options{
  margin-top:45px;
 }
+
 .login-btn{
  position:relative;
  width:100%;
@@ -92,6 +96,7 @@ body{
  margin-bottom:14px;
  cursor:pointer;
 }
+
 .login-btn img{
  position:absolute;
  left:22px;
@@ -109,6 +114,7 @@ body{
  font-size:12px;
  margin:32px 0 20px;
 }
+
 .divider:before,
 .divider:after{
  content:"";
@@ -117,29 +123,39 @@ body{
  flex:1;
 }
 
-/* ONLY TIKTOK AND MOBILE */
+/* TIKTOK AND MOBILE ONLY */
 .other-methods{
  display:flex;
  justify-content:center;
- gap:28px;
-}
-.method{
- width:65px;
- height:65px;
- border:0;
- border-radius:50%;
- background:white;
- display:grid;
- place-items:center;
- cursor:pointer;
-}
-.method img{
- width:31px;
- height:31px;
- object-fit:contain;
+ align-items:flex-start;
+ gap:55px;
 }
 
-/* TERMS TEXT */
+.method{
+ width:120px;
+ border:0;
+ background:transparent;
+ color:white;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:10px;
+ cursor:pointer;
+ font-size:13px;
+ font-weight:bold;
+ text-align:center;
+}
+
+.method img{
+ width:65px;
+ height:65px;
+ padding:16px;
+ object-fit:contain;
+ background:white;
+ border-radius:50%;
+}
+
+/* BOTTOM TERMS */
 .terms{
  text-align:center;
  font-size:12px;
@@ -147,11 +163,12 @@ body{
  line-height:1.8;
  margin-top:35px;
 }
+
 .terms a{
  color:#c9b5ff;
 }
 
-/* TERMS POPUP */
+/* ACCEPT / CANCEL POPUP */
 #termsModal{
  display:none;
  position:fixed;
@@ -162,6 +179,7 @@ body{
  justify-content:center;
  padding:20px;
 }
+
 .modal{
  width:100%;
  max-width:430px;
@@ -172,29 +190,36 @@ body{
  text-align:center;
  box-shadow:0 10px 40px #0005;
 }
+
 .modal-content{
  padding:28px 20px 24px;
 }
+
 .modal h2{
  font-size:22px;
  margin-bottom:24px;
 }
+
 .modal p{
  font-size:15px;
  line-height:1.6;
  color:#555;
 }
+
 .modal-links{
  margin-top:12px;
  font-size:13px;
 }
+
 .modal-links a{
  color:#6268d9;
 }
+
 .modal-actions{
  display:flex;
  border-top:1px solid #eee;
 }
+
 .modal-actions button{
  width:50%;
  height:65px;
@@ -203,10 +228,12 @@ body{
  font-size:18px;
  cursor:pointer;
 }
+
 .cancel{
  color:#777;
  border-right:1px solid #eee!important;
 }
+
 .accept{
  color:#5963dd;
  font-weight:bold;
@@ -224,12 +251,12 @@ body{
 
 <body>
 
-<!-- 5 SECOND OPENING -->
+<!-- OPENING SCREEN: 5 SECONDS -->
 <div id="splash" class="screen">
  <img src="openit.png" alt="LIVORA Opening">
 </div>
 
-<!-- LOGIN SCREEN -->
+<!-- LIVORA LOGIN SCREEN -->
 <div id="login" class="screen">
 
  <div class="help">Need Help?</div>
@@ -262,15 +289,17 @@ body{
 
   <div class="divider">More Login Methods</div>
 
-  <!-- ONLY TWO OPTIONS -->
+  <!-- ONLY TIKTOK AND MOBILE -->
   <div class="other-methods">
 
    <button class="method" onclick="showTerms('TikTok')">
     <img src="tiktok.png" alt="TikTok">
+    <span>TikTok</span>
    </button>
 
    <button class="method" onclick="showTerms('Phone')">
-    <img src="mobilelogo.png" alt="Mobile Login">
+    <img src="mobilelogo.png" alt="Mobile">
+    <span>Continue with Mobile</span>
    </button>
 
   </div>
@@ -291,12 +320,13 @@ body{
 
 </div>
 
-<!-- ACCEPT / CANCEL POPUP -->
+<!-- TERMS POPUP -->
 <div id="termsModal">
 
  <div class="modal">
 
   <div class="modal-content">
+
    <h2>Terms of Service</h2>
 
    <p>
@@ -315,9 +345,11 @@ body{
      Privacy Policy
     </a>
    </div>
+
   </div>
 
   <div class="modal-actions">
+
    <button class="cancel" onclick="cancelTerms()">
     Cancel
    </button>
@@ -325,6 +357,7 @@ body{
    <button class="accept" onclick="acceptTerms()">
     Accept
    </button>
+
   </div>
 
  </div>
@@ -332,12 +365,15 @@ body{
 
 <script>
 
-/* 5 SECOND SPLASH */
+/* 5 SECOND SPLASH SCREEN */
 window.addEventListener("load",function(){
 
  setTimeout(function(){
+
   document.getElementById("splash").style.display="none";
+
   document.getElementById("login").style.display="block";
+
  },5000);
 
 });
@@ -375,7 +411,7 @@ function acceptTerms(){
 
 }
 
-/* POLICIES */
+/* POLICY */
 function openPolicy(type){
 
  alert(type+" page will be added soon.");
