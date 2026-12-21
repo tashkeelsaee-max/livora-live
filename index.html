@@ -4,466 +4,693 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100b20">
+<meta name="theme-color" content="#ffffff">
 <title>LIVORA - Your World. Your Stage.</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Arial,sans-serif;
-  background:#100b20;
-  color:white;
-  min-height:100vh;
-}
-button,input{font-family:inherit}
+body{font-family:Arial,sans-serif;background:#fff;color:#20133c}
+button,input,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
+.screen{min-height:100vh;width:100%;background:#fff}
 
+/* LOGIN */
+.login-screen{
+ min-height:100vh;display:flex;align-items:center;
+ justify-content:center;padding:25px;
+ background:radial-gradient(circle at top,#34205b,#100b20 75%);
+ color:white;
+}
+.login-box{width:100%;max-width:390px;text-align:center}
+.login-logo{width:140px;height:140px;object-fit:contain}
+.brand{
+ font-size:39px;font-weight:900;letter-spacing:5px;
+ background:linear-gradient(90deg,#ff65c5,#b38aff,#ffd37b);
+ -webkit-background-clip:text;color:transparent
+}
+.tagline{color:#d4c5e5;margin:9px 0 28px}
+.login-btn{
+ width:100%;height:54px;border:0;border-radius:13px;
+ margin:8px 0;background:white;color:#21152f;
+ display:flex;align-items:center;justify-content:center;
+ gap:12px;font-weight:bold
+}
+.login-btn img{width:25px;height:25px;object-fit:contain}
+.more{font-size:13px;color:#c9bbd9;margin:22px 0 12px}
+.extra{display:flex;justify-content:center;gap:12px}
+.extra-btn{
+ background:#281b3b;color:white;border:1px solid #66517b;
+ border-radius:12px;padding:13px;display:flex;align-items:center;gap:8px
+}
+.extra-btn img{width:23px;height:23px;object-fit:contain}
+.terms{font-size:11px;color:#b9abc9;margin-top:25px;line-height:1.8}
+.terms span{color:#ff9edb;cursor:pointer}
+
+/* SPLASH */
 #splash{
-  position:fixed;inset:0;background:#100b20;
-  display:flex;align-items:center;justify-content:center;
-  z-index:1000;
+ position:fixed;inset:0;background:#100b20;z-index:1000;
+ display:flex;align-items:center;justify-content:center
 }
 #splash img{width:100%;height:100%;object-fit:cover}
 
-.main{
-  min-height:100vh;display:flex;align-items:center;
-  justify-content:center;padding:25px 18px;
-  background:radial-gradient(circle at top,#30204e,#100b20 65%);
-}
-.login-box{
-  width:100%;max-width:390px;text-align:center;
-}
-.logo{width:145px;height:145px;object-fit:contain;margin-bottom:5px}
-.brand{
-  font-size:38px;font-weight:900;letter-spacing:5px;
-  background:linear-gradient(90deg,#ff7ac8,#c5a4ff,#ffd47c);
-  -webkit-background-clip:text;color:transparent;
-}
-.tagline{color:#c7b9d8;margin:8px 0 32px;font-size:14px}
-
-.login-btn{
-  width:100%;height:53px;border:0;border-radius:13px;
-  margin:8px 0;background:white;color:#21182d;
-  display:flex;align-items:center;justify-content:center;
-  gap:13px;font-size:15px;font-weight:700;
-}
-.login-btn img{width:25px;height:25px;object-fit:contain}
-.login-btn:active{transform:scale(.98)}
-.more{font-size:13px;color:#bcb0ca;margin:23px 0 12px}
-.extra{
-  display:flex;justify-content:center;gap:20px;
-}
-.extra-btn{
-  background:#241936;border:1px solid #59436f;
-  border-radius:14px;padding:13px 17px;color:white;
-  display:flex;align-items:center;gap:9px;font-size:13px;
-}
-.extra-btn img{width:24px;height:24px;object-fit:contain}
-.terms{
-  font-size:11px;color:#9d91ae;line-height:1.7;
-  margin-top:30px;
-}
-.terms span{color:#f3a4d7;cursor:pointer}
-
+/* MODALS */
 .modal{
-  position:fixed;inset:0;background:#000b;
-  display:flex;align-items:center;justify-content:center;
-  z-index:2000;padding:18px;
+ position:fixed;inset:0;background:#0009;z-index:2000;
+ display:flex;align-items:center;justify-content:center;padding:18px
 }
 .modal-card{
-  width:100%;max-width:390px;background:#211832;
-  border:1px solid #59436f;border-radius:20px;
-  padding:25px;text-align:center;
-  max-height:90vh;overflow-y:auto;
+ width:100%;max-width:390px;background:white;color:#24163c;
+ border-radius:20px;padding:25px;text-align:center;
+ max-height:90vh;overflow:auto
 }
-.modal-card h2{margin-bottom:12px;color:#f5b4df}
-.modal-card p{font-size:13px;line-height:1.6;color:#c9bfd5}
-.modal-actions{display:flex;gap:12px;margin-top:22px}
-.action{
-  flex:1;padding:14px;border:0;border-radius:11px;
-  font-weight:bold;font-size:14px;
-}
-.accept{background:linear-gradient(90deg,#e85cae,#9b65e9);color:white}
-.cancel{background:#3b304a;color:white}
-
+.modal-card h2{margin-bottom:12px}
+.modal-card p{font-size:13px;line-height:1.6;color:#655b70}
 .field{
-  width:100%;padding:15px;margin:8px 0;
-  background:#130e20;border:1px solid #57446b;
-  border-radius:11px;color:white;font-size:14px;
-  outline:none;
+ width:100%;padding:15px;margin:8px 0;border:1px solid #e2dced;
+ border-radius:12px;background:#faf9fd;color:#24163c;outline:none
 }
-.field:focus{border-color:#ed8cc9}
-.submit{
-  width:100%;padding:15px;margin-top:12px;
-  border:0;border-radius:11px;
-  background:linear-gradient(90deg,#e85cae,#9b65e9);
-  color:white;font-weight:bold;font-size:15px;
+.field:focus{border-color:#9b4ce9}
+.action{
+ border:0;border-radius:12px;padding:14px;font-weight:bold
 }
-.switch{font-size:13px;color:#e8a4d0;margin-top:17px;cursor:pointer}
-.message{font-size:13px;margin-top:12px;color:#ffb7d9;line-height:1.5}
-#recaptcha-container{margin-top:12px;display:flex;justify-content:center}
-.profile-icon{
-  width:75px;height:75px;border-radius:50%;
-  background:#49305d;margin:0 auto 15px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:30px;
+.primary{
+ background:linear-gradient(90deg,#762cf1,#f02fa5);
+ color:white;width:100%;padding:16px;border:0;border-radius:14px;
+ font-weight:bold;margin-top:14px
 }
-.user-email{color:#e5c8e5;margin:10px 0 20px;word-break:break-all}
-.small-note{font-size:11px;color:#a99bb9;margin-top:12px}
+.secondary{background:#eee9f3;color:#443451;flex:1}
+.modal-actions{display:flex;gap:10px;margin-top:20px}
+.message{font-size:13px;color:#d13d8d;margin-top:12px;line-height:1.5}
+.switch{font-size:13px;color:#8c38cf;margin-top:15px;cursor:pointer}
+
+/* PROFILE SCREEN */
+.profile-screen{min-height:100vh;background:white;overflow:hidden}
+.profile-hero{
+ height:455px;position:relative;overflow:hidden;
+ background:linear-gradient(130deg,#3814a5,#5735e9 55%,#a125df);
+ border-radius:0 0 50% 8% / 0 0 12% 8%;
+ color:white;text-align:center
+}
+.hero-back{
+ position:absolute;left:25px;top:35px;color:white;
+ background:transparent;border:0;font-size:32px
+}
+.hero-logo{position:relative;z-index:2;padding-top:25px}
+.hero-logo img{width:55px;height:55px;object-fit:contain;vertical-align:middle}
+.hero-logo strong{font-size:35px;letter-spacing:3px;vertical-align:middle}
+.hero-art{
+ position:absolute;bottom:0;left:0;width:100%;height:330px;
+ display:flex;align-items:flex-end;justify-content:center;
+ font-size:150px;letter-spacing:-30px;
+ text-shadow:0 8px 20px #170b4d88
+}
+.hero-art span:first-child{transform:translateY(4px)}
+.hero-art span:last-child{transform:translateY(0)}
+.profile-content{
+ position:relative;margin-top:-5px;padding:24px 22px 35px;
+ max-width:650px;margin-left:auto;margin-right:auto
+}
+.profile-heading{font-size:27px;font-weight:800;margin-bottom:8px}
+.profile-heading span{
+ background:linear-gradient(90deg,#7134ed,#ed32ae);
+ -webkit-background-clip:text;color:transparent
+}
+.profile-sub{color:#777080;font-size:15px}
+.avatar-wrap{
+ position:absolute;right:24px;top:-12px;
+ width:95px;height:95px
+}
+.avatar{
+ width:90px;height:90px;border-radius:50%;background:#f0eff2;
+ display:flex;align-items:center;justify-content:center;
+ overflow:hidden;color:#bbb;font-size:43px
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.camera{
+ position:absolute;right:0;bottom:0;width:33px;height:33px;
+ border:0;border-radius:50%;background:#7035eb;color:white
+}
+.progress{display:flex;justify-content:center;gap:8px;margin:25px 0}
+.progress span{width:35px;height:9px;border-radius:10px;background:#e5e1eb}
+.progress span:first-child{background:#7933ed}
+.form-row{
+ display:flex;align-items:center;gap:13px;
+ border:1px solid #e4dff0;border-radius:18px;
+ padding:0 15px;margin:12px 0;min-height:65px;
+ box-shadow:0 2px 8px #27134b05
+}
+.form-icon{font-size:22px;color:#7836e9;width:24px}
+.form-row label{font-size:14px;color:#655d75;min-width:90px}
+.form-row input,.form-row select{
+ border:0;background:transparent;outline:none;
+ color:#211536;font-weight:600;min-width:0;flex:1;width:100%;
+ font-size:15px
+}
+.form-row select{appearance:auto}
+.profile-note{font-size:11px;color:#92899c;line-height:1.5;margin-top:13px}
+
+/* HOME */
+.home-screen{background:#faf8ff;min-height:100vh;padding-bottom:85px}
+.home-header{
+ height:75px;display:flex;align-items:center;justify-content:space-between;
+ padding:0 17px;background:white
+}
+.home-header .brand{font-size:26px;letter-spacing:2px}
+.header-actions{display:flex;gap:15px;align-items:center}
+.header-actions button{border:0;background:transparent;font-size:23px;color:#25153f}
+.header-avatar{width:39px;height:39px;border-radius:50%;object-fit:cover;background:#eee}
+.home-hero{
+ margin:12px;border-radius:25px;min-height:220px;padding:25px 20px;
+ background:linear-gradient(120deg,#d9b5ff,#f3c4f0,#c6a4ff);
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ overflow:hidden
+}
+.home-hero h1{font-size:27px;color:#34125f;line-height:1.2}
+.home-hero h1 span{font-size:38px;color:#9c24d5}
+.home-hero p{margin-top:8px;color:#482d65;font-size:13px}
+.hero-buttons{display:flex;flex-direction:column;gap:8px}
+.hero-buttons button{
+ border:0;border-radius:30px;padding:11px 15px;color:white;
+ background:linear-gradient(90deg,#7134ed,#d72aa7);font-weight:bold
+}
+.categories{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:12px
+}
+.category{
+ background:white;border-radius:15px;padding:14px 4px;text-align:center;
+ box-shadow:0 3px 14px #26134b0a;color:#281542;font-size:12px;font-weight:bold
+}
+.category b{display:block;font-size:25px;margin-bottom:6px}
+.section-title{display:flex;justify-content:space-between;padding:17px 17px 12px}
+.section-title h2{font-size:20px}
+.section-title span{color:#df2ba5;font-size:13px}
+.video-grid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 13px
+}
+.video-card{
+ height:160px;border-radius:16px;overflow:hidden;
+ display:flex;align-items:flex-end;padding:12px;color:white;
+ font-weight:bold;background:linear-gradient(145deg,#5638a7,#f06dbb)
+}
+.video-card:nth-child(2){background:linear-gradient(145deg,#167c9d,#7bd4e9)}
+.video-card:nth-child(3){background:linear-gradient(145deg,#e68c33,#6d367f)}
+.video-card:nth-child(4){background:linear-gradient(145deg,#e83d93,#5732b2)}
+.upload-banner{
+ margin:20px 13px;padding:20px;border-radius:20px;
+ background:linear-gradient(90deg,#8140ed,#ec4caf);
+ color:white;display:flex;align-items:center;justify-content:space-between;gap:10px
+}
+.upload-banner button{
+ border:0;border-radius:25px;background:white;color:#d32e9c;
+ padding:12px;font-weight:bold
+}
+.bottom-nav{
+ position:fixed;bottom:0;left:0;right:0;height:72px;background:white;
+ box-shadow:0 -3px 18px #24133b12;display:flex;
+ justify-content:space-around;align-items:center;z-index:50
+}
+.bottom-nav button{
+ border:0;background:transparent;color:#514267;
+ display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px
+}
+.bottom-nav b{font-size:22px}
+.bottom-nav .active{color:#df2ba5}
+.bottom-nav .create{
+ width:54px;height:54px;border-radius:50%;color:white;
+ background:linear-gradient(120deg,#8538f1,#f02fa5);font-size:28px
+}
 </style>
 </head>
 
 <body>
 
 <div id="splash">
-  <img src="openit.png" alt="LIVORA Opening">
+ <img src="openit.png" alt="LIVORA">
 </div>
 
-<main class="main">
-  <section class="login-box" id="loginScreen">
-    <img class="logo" src="logo.png" alt="LIVORA Logo">
-    <div class="brand">LIVORA</div>
-    <div class="tagline">Your world. Your stage.</div>
+<!-- LOGIN -->
+<section id="loginScreen" class="screen login-screen hidden">
+ <div class="login-box">
+  <img src="logo.png" class="login-logo" alt="LIVORA">
+  <div class="brand">LIVORA</div>
+  <p class="tagline">Your world. Your stage.</p>
 
-    <button class="login-btn" onclick="startLogin('google')">
-      <img src="google.jpg" alt=""> Continue with Google
-    </button>
+  <button class="login-btn" onclick="chooseLogin('google')">
+   <img src="google.jpg" alt=""> Continue with Google
+  </button>
+  <button class="login-btn" onclick="chooseLogin('facebook')">
+   <img src="facebook.png" alt=""> Continue with Facebook
+  </button>
+  <button class="login-btn" onclick="chooseLogin('email')">
+   <img src="Instagram.jpg" alt=""> Continue with Email
+  </button>
 
-    <button class="login-btn" onclick="startLogin('facebook')">
-      <img src="facebook.png" alt=""> Continue with Facebook
-    </button>
-
-    <button class="login-btn" onclick="startLogin('email')">
-      <img src="Instagram.jpg" alt=""> Continue with Email
-    </button>
-
-    <div class="more">More Login Methods</div>
-
-    <div class="extra">
-      <button class="extra-btn" onclick="comingSoon('TikTok')">
-        <img src="tiktok.png" alt=""> TikTok
-      </button>
-      <button class="extra-btn" onclick="startLogin('phone')">
-        <img src="mobilelogo.png" alt=""> Mobile
-      </button>
-    </div>
-
-    <div class="terms">
-      By continuing, you agree to our
-      <span onclick="showInfo('Terms of Service')">Terms of Service</span>
-      and
-      <span onclick="showInfo('Privacy Policy')">Privacy Policy</span>.
-    </div>
-  </section>
-
-  <section class="login-box hidden" id="profileScreen">
-    <div class="profile-icon">👤</div>
-    <div class="brand">LIVORA</div>
-    <h2 style="margin-top:20px">Welcome!</h2>
-    <p class="user-email" id="userEmail"></p>
-    <button class="submit" onclick="logout()">Sign Out</button>
-  </section>
-</main>
-
-<!-- TERMS POPUP -->
-<div class="modal hidden" id="termsModal">
-  <div class="modal-card">
-    <h2>Welcome to LIVORA</h2>
-    <p>
-      Before continuing, please agree to LIVORA's Terms of Service
-      and Privacy Policy. By accepting, you confirm that you agree
-      to use the platform responsibly.
-    </p>
-    <div class="modal-actions">
-      <button class="action cancel" onclick="closeTerms()">Cancel</button>
-      <button class="action accept" onclick="acceptTerms()">Accept</button>
-    </div>
+  <div class="more">More Login Methods</div>
+  <div class="extra">
+   <button class="extra-btn" onclick="comingSoon('TikTok')">
+    <img src="tiktok.png" alt=""> TikTok
+   </button>
+   <button class="extra-btn" onclick="chooseLogin('phone')">
+    <img src="mobilelogo.png" alt=""> Mobile
+   </button>
   </div>
+  <div class="terms">
+   By continuing, you agree to our
+   <span onclick="showInfo('Terms of Service')">Terms of Service</span>
+   and <span onclick="showInfo('Privacy Policy')">Privacy Policy</span>.
+  </div>
+ </div>
+</section>
+
+<!-- PROFILE SETUP -->
+<section id="profileScreen" class="screen profile-screen hidden">
+ <div class="profile-hero">
+  <button class="hero-back" onclick="profileBack()">‹</button>
+  <div class="hero-logo">
+   <img src="logo.png" alt="">
+   <strong>LIVORA</strong>
+  </div>
+  <div class="hero-art"><span>🎤</span><span>🎧</span></div>
+ </div>
+
+ <div class="profile-content">
+  <div class="profile-heading">Complete <span>Your Profile</span></div>
+  <p class="profile-sub">Let everyone know you better</p>
+
+  <div class="avatar-wrap">
+   <div class="avatar" id="avatarPreview">👤</div>
+   <button class="camera" onclick="document.getElementById('photoInput').click()">📷</button>
+   <input type="file" id="photoInput" accept="image/*" hidden onchange="previewPhoto(event)">
+  </div>
+
+  <div class="progress"><span></span><span></span><span></span></div>
+
+  <div class="form-row">
+   <span class="form-icon">♙</span>
+   <label>Nickname</label>
+   <input id="nickname" type="text" maxlength="25" placeholder="Enter nickname">
+  </div>
+
+  <div class="form-row">
+   <span class="form-icon">▦</span>
+   <label>Date of Birth</label>
+   <input id="birthdate" type="date">
+  </div>
+
+  <div class="form-row">
+   <span class="form-icon">⚥</span>
+   <label>Gender</label>
+   <select id="gender">
+    <option value="">Select Gender</option>
+    <option>Male</option>
+    <option>Female</option>
+    <option>Other</option>
+    <option>Prefer not to say</option>
+   </select>
+  </div>
+
+  <div class="form-row">
+   <span class="form-icon">◎</span>
+   <label>Country</label>
+   <select id="country">
+    <option>Pakistan</option>
+    <option>India</option>
+    <option>United Arab Emirates</option>
+    <option>Saudi Arabia</option>
+    <option>United Kingdom</option>
+    <option>United States</option>
+    <option>Bangladesh</option>
+    <option>Other</option>
+   </select>
+  </div>
+
+  <button class="primary" onclick="saveProfile()">Continue →</button>
+  <p class="profile-note">
+   Your profile details help people recognize you on LIVORA.
+   Please enter accurate information.
+  </p>
+  <div class="message" id="profileMessage"></div>
+ </div>
+</section>
+
+<!-- HOME DASHBOARD -->
+<section id="homeScreen" class="screen home-screen hidden">
+ <header class="home-header">
+  <div class="brand">▶ LIVORA</div>
+  <div class="header-actions">
+   <button onclick="alert('Search coming soon')">⌕</button>
+   <button onclick="alert('Notifications coming soon')">♧</button>
+   <img id="homeAvatar" class="header-avatar" src="logo.png" alt="Profile">
+  </div>
+ </header>
+
+ <div class="home-hero">
+  <div>
+   <h1>Welcome to<br><span>LIVORA</span></h1>
+   <p>Your World. Your Stage.</p>
+  </div>
+  <div class="hero-buttons">
+   <button onclick="comingSoon('Watch')">▶ Watch</button>
+   <button onclick="comingSoon('Create')">▣ Create</button>
+   <button onclick="comingSoon('Share')">↗ Share</button>
+   <button onclick="comingSoon('Earn')">◉ Earn</button>
+  </div>
+ </div>
+
+ <div class="categories">
+  <div class="category"><b>⌂</b>For You</div>
+  <div class="category"><b>▷</b>Videos</div>
+  <div class="category"><b>◉</b>Live</div>
+  <div class="category"><b>ϟ</b>Shorts</div>
+  <div class="category"><b>♧</b>Groups</div>
+  <div class="category"><b>▣</b>Shop</div>
+  <div class="category"><b>◉</b>Earn</div>
+  <div class="category"><b>☆</b>Games</div>
+ </div>
+
+ <div class="section-title">
+  <h2>🔥 Popular Now</h2><span>See All ›</span>
+ </div>
+ <div class="video-grid">
+  <div class="video-card">▶ Travel & Nature</div>
+  <div class="video-card">▶ Cute Moments</div>
+  <div class="video-card">▶ Entertainment</div>
+  <div class="video-card">▶ Music & Talent</div>
+ </div>
+
+ <div class="upload-banner">
+  <div><h2>Create & Upload</h2><p style="font-size:12px;margin-top:5px">Share with the world</p></div>
+  <button onclick="comingSoon('Video Upload')">＋ Upload</button>
+ </div>
+
+ <nav class="bottom-nav">
+  <button class="active"><b>⌂</b>Home</button>
+  <button onclick="comingSoon('Explore')"><b>⌕</b>Explore</button>
+  <button class="create" onclick="comingSoon('Create')">＋</button>
+  <button onclick="comingSoon('Earn')"><b>▥</b>Earn</button>
+  <button onclick="openMyProfile()"><b>♙</b>Profile</button>
+ </nav>
+</section>
+
+<!-- TERMS -->
+<div id="termsModal" class="modal hidden">
+ <div class="modal-card">
+  <h2>Welcome to LIVORA</h2>
+  <p>Before continuing, please agree to LIVORA's Terms of Service and Privacy Policy. Use the platform responsibly.</p>
+  <div class="modal-actions">
+   <button class="action secondary" onclick="closeTerms()">Cancel</button>
+   <button class="action primary" style="margin:0" onclick="acceptTerms()">Accept</button>
+  </div>
+ </div>
 </div>
 
-<!-- EMAIL MODAL -->
-<div class="modal hidden" id="emailModal">
-  <div class="modal-card">
-    <h2 id="emailTitle">Create Account</h2>
-    <input class="field" id="emailInput" type="email" placeholder="Email address">
-    <input class="field" id="passwordInput" type="password" placeholder="Password (minimum 6 characters)">
-    <button class="submit" id="emailSubmit" onclick="emailAction()">Create Account</button>
-    <div class="switch" onclick="toggleEmailMode()">Already have an account? Login</div>
-    <div class="switch" onclick="forgotPassword()">Forgot password?</div>
-    <div class="message" id="emailMessage"></div>
-    <button class="action cancel" style="width:100%;margin-top:15px" onclick="closeModal('emailModal')">Close</button>
-  </div>
+<!-- EMAIL LOGIN -->
+<div id="emailModal" class="modal hidden">
+ <div class="modal-card">
+  <h2 id="emailTitle">Create Account</h2>
+  <input class="field" id="emailInput" type="email" placeholder="Email address">
+  <input class="field" id="passwordInput" type="password" placeholder="Password (minimum 6 characters)">
+  <button class="primary" id="emailSubmit" onclick="emailAction()">Create Account</button>
+  <div class="switch" id="emailSwitch" onclick="toggleEmailMode()">Already have an account? Login</div>
+  <div class="switch" onclick="forgotPassword()">Forgot password?</div>
+  <div class="message" id="emailMessage"></div>
+  <button class="action secondary" style="width:100%;margin-top:15px" onclick="closeModal('emailModal')">Close</button>
+ </div>
 </div>
 
-<!-- PHONE MODAL -->
-<div class="modal hidden" id="phoneModal">
-  <div class="modal-card">
-    <h2>Mobile Login</h2>
-    <p>Enter your mobile number with country code.</p>
-    <input class="field" id="phoneInput" type="tel" placeholder="+923001234567">
-    <div id="recaptcha-container"></div>
-    <button class="submit" onclick="sendOTP()">Send OTP</button>
-
-    <div id="otpArea" class="hidden">
-      <input class="field" id="otpInput" type="text" inputmode="numeric" placeholder="Enter OTP">
-      <button class="submit" onclick="verifyOTP()">Verify OTP</button>
-    </div>
-
-    <div class="message" id="phoneMessage"></div>
-    <button class="action cancel" style="width:100%;margin-top:15px" onclick="closePhone()">Close</button>
+<!-- PHONE LOGIN -->
+<div id="phoneModal" class="modal hidden">
+ <div class="modal-card">
+  <h2>Mobile Login</h2>
+  <p>Enter your mobile number with country code.</p>
+  <input class="field" id="phoneInput" type="tel" placeholder="+923001234567">
+  <div id="recaptcha-container" style="display:flex;justify-content:center;margin:12px 0"></div>
+  <button class="primary" onclick="sendOTP()">Send OTP</button>
+  <div id="otpArea" class="hidden">
+   <input class="field" id="otpInput" placeholder="Enter OTP">
+   <button class="primary" onclick="verifyOTP()">Verify OTP</button>
   </div>
+  <div class="message" id="phoneMessage"></div>
+  <button class="action secondary" style="width:100%;margin-top:15px" onclick="closePhone()">Close</button>
+ </div>
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
-  getAuth,
-  GoogleAuthProvider,
-  FacebookAuthProvider,
-  signInWithPopup,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  sendPasswordResetEmail,
-  signInWithPhoneNumber,
-  RecaptchaVerifier,
-  onAuthStateChanged,
-  signOut
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+ getAuth,GoogleAuthProvider,FacebookAuthProvider,signInWithPopup,
+ createUserWithEmailAndPassword,signInWithEmailAndPassword,
+ sendPasswordResetEmail,signInWithPhoneNumber,RecaptchaVerifier,
+ onAuthStateChanged,signOut,updateProfile
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBG4_GaLzEU-ADNr2bzyOLwq704Cemjw8E",
-  authDomain: "livora-d8d94.firebaseapp.com",
-  projectId: "livora-d8d94",
-  storageBucket: "livora-d8d94.firebasestorage.app",
-  messagingSenderId: "688563069074",
-  appId: "1:688563069074:web:fc5bf11d13f9299465864b",
-  measurementId: "G-15QCR6MFKW"
+const firebaseConfig={
+ apiKey:"AIzaSyBG4_GaLzEU-ADNr2bzyOLwq704Cemjw8E",
+ authDomain:"livora-d8d94.firebaseapp.com",
+ projectId:"livora-d8d94",
+ storageBucket:"livora-d8d94.firebasestorage.app",
+ messagingSenderId:"688563069074",
+ appId:"1:688563069074:web:fc5bf11d13f9299465864b",
+ measurementId:"G-15QCR6MFKW"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
 
-try {
-  getAnalytics(app);
-} catch(error) {
-  console.log("Analytics unavailable:", error);
+let selectedMethod="";
+let emailMode="signup";
+let confirmationResult=null;
+let recaptchaVerifier=null;
+let currentUser=null;
+let photoData="";
+
+const $=id=>document.getElementById(id);
+
+function showScreen(id){
+ ["loginScreen","profileScreen","homeScreen"].forEach(s=>$(s).classList.add("hidden"));
+ $(id).classList.remove("hidden");
 }
 
-let selectedMethod = "";
-let emailMode = "signup";
-let confirmationResult = null;
-let recaptchaVerifier = null;
-
-const $ = id => document.getElementById(id);
-
-window.closeModal = id => $(id).classList.add("hidden");
-
-window.startLogin = method => {
-  selectedMethod = method;
-  $("termsModal").classList.remove("hidden");
-};
-
-window.closeTerms = () => {
-  $("termsModal").classList.add("hidden");
-};
-
-window.acceptTerms = async () => {
-  closeTerms();
-
-  if(selectedMethod === "google") {
-    await googleLogin();
-  } else if(selectedMethod === "facebook") {
-    await facebookLogin();
-  } else if(selectedMethod === "email") {
-    $("emailModal").classList.remove("hidden");
-  } else if(selectedMethod === "phone") {
-    $("phoneModal").classList.remove("hidden");
-  }
-};
-
-async function googleLogin() {
-  try {
-    const provider = new GoogleAuthProvider();
-    provider.setCustomParameters({prompt:"select_account"});
-    await signInWithPopup(auth, provider);
-  } catch(error) {
-    alert("Google Login Error: " + error.message);
-  }
+function profileKey(){
+ return currentUser ? "livora_profile_"+currentUser.uid : "";
 }
 
-async function facebookLogin() {
-  try {
-    const provider = new FacebookAuthProvider();
-    await signInWithPopup(auth, provider);
-  } catch(error) {
-    alert("Facebook Login Error: " + error.message +
-      "\n\nFacebook login ke liye Meta Developer app setup bhi zaroori hai.");
-  }
+function getSavedProfile(){
+ try{return JSON.parse(localStorage.getItem(profileKey())||"null")}
+ catch(e){return null}
 }
 
-window.toggleEmailMode = () => {
-  emailMode = emailMode === "signup" ? "login" : "signup";
-  $("emailTitle").textContent = emailMode === "signup" ? "Create Account" : "Welcome Back";
-  $("emailSubmit").textContent = emailMode === "signup" ? "Create Account" : "Login";
-  document.querySelector("#emailModal .switch").textContent =
-    emailMode === "signup" ? "Already have an account? Login" : "New user? Create Account";
-  $("emailMessage").textContent = "";
-};
-
-window.emailAction = async () => {
-  const email = $("emailInput").value.trim();
-  const password = $("passwordInput").value;
-
-  if(!email || !password) {
-    $("emailMessage").textContent = "Please enter email and password.";
-    return;
-  }
-
-  try {
-    $("emailMessage").textContent = "Please wait...";
-    if(emailMode === "signup") {
-      await createUserWithEmailAndPassword(auth,email,password);
-    } else {
-      await signInWithEmailAndPassword(auth,email,password);
-    }
-    closeModal("emailModal");
-  } catch(error) {
-    $("emailMessage").textContent = friendlyError(error);
-  }
-};
-
-window.forgotPassword = async () => {
-  const email = $("emailInput").value.trim();
-  if(!email) {
-    $("emailMessage").textContent = "Enter your email address first.";
-    return;
-  }
-  try {
-    await sendPasswordResetEmail(auth,email);
-    $("emailMessage").textContent = "Password reset email sent. Check your inbox.";
-  } catch(error) {
-    $("emailMessage").textContent = friendlyError(error);
-  }
-};
-
-function createRecaptcha() {
-  if(recaptchaVerifier) return;
-
-  recaptchaVerifier = new RecaptchaVerifier(auth,"recaptcha-container",{
-    size:"normal",
-    callback: () => {
-      $("phoneMessage").textContent = "Verification complete. Tap Send OTP.";
-    },
-    "expired-callback": () => {
-      $("phoneMessage").textContent = "reCAPTCHA expired. Please verify again.";
-    }
-  });
+function showProfileData(data){
+ $("nickname").value=data.nickname||"";
+ $("birthdate").value=data.birthdate||"";
+ $("gender").value=data.gender||"";
+ $("country").value=data.country||"Pakistan";
+ photoData=data.photo||"";
+ if(photoData){
+  $("avatarPreview").innerHTML="";
+  const img=document.createElement("img");
+  img.src=photoData;
+  $("avatarPreview").appendChild(img);
+ }
 }
 
-window.sendOTP = async () => {
-  const phone = $("phoneInput").value.trim();
-
-  if(!/^\+[1-9]\d{7,14}$/.test(phone)) {
-    $("phoneMessage").textContent = "Use international format, e.g. +923001234567";
-    return;
-  }
-
-  try {
-    $("phoneMessage").textContent = "Preparing verification...";
-    createRecaptcha();
-    const verifier = recaptchaVerifier;
-    confirmationResult = await signInWithPhoneNumber(auth,phone,verifier);
-    $("otpArea").classList.remove("hidden");
-    $("phoneMessage").textContent = "OTP sent. Check your SMS.";
-  } catch(error) {
-    $("phoneMessage").textContent = friendlyError(error);
-    if(recaptchaVerifier) {
-      try { await recaptchaVerifier.clear(); } catch(e) {}
-      recaptchaVerifier = null;
-    }
-  }
-};
-
-window.verifyOTP = async () => {
-  const code = $("otpInput").value.trim();
-  if(!confirmationResult || !code) {
-    $("phoneMessage").textContent = "Enter the OTP first.";
-    return;
-  }
-  try {
-    await confirmationResult.confirm(code);
-    closePhone();
-  } catch(error) {
-    $("phoneMessage").textContent = friendlyError(error);
-  }
-};
-
-window.closePhone = async () => {
-  closeModal("phoneModal");
-  confirmationResult = null;
-  $("otpArea").classList.add("hidden");
-  $("phoneInput").value = "";
-  $("otpInput").value = "";
-  $("phoneMessage").textContent = "";
-  if(recaptchaVerifier) {
-    try { await recaptchaVerifier.clear(); } catch(e) {}
-    recaptchaVerifier = null;
-  }
-};
-
-window.logout = async () => {
-  try {
-    await signOut(auth);
-  } catch(error) {
-    alert(error.message);
-  }
-};
-
-window.comingSoon = name => {
-  alert(name + " login will be available after its separate developer authentication setup.");
-};
-
-window.showInfo = name => {
-  alert(name + " information will be published here before public launch.");
-};
-
-function friendlyError(error) {
-  const messages = {
-    "auth/invalid-email":"Please enter a valid email address.",
-    "auth/invalid-credential":"Incorrect email or password.",
-    "auth/email-already-in-use":"This email already has an account. Please login.",
-    "auth/weak-password":"Password must be at least 6 characters.",
-    "auth/popup-closed-by-user":"Login popup was closed.",
-    "auth/unauthorized-domain":"This website domain is not authorized in Firebase.",
-    "auth/operation-not-allowed":"This login method is not enabled in Firebase.",
-    "auth/too-many-requests":"Too many attempts. Please try again later.",
-    "auth/invalid-phone-number":"Invalid mobile number.",
-    "auth/quota-exceeded":"SMS limit reached. Try later.",
-    "auth/captcha-check-failed":"reCAPTCHA verification failed. Try again."
-  };
-  return messages[error.code] || error.message;
+function showHome(data){
+ showScreen("homeScreen");
+ if(data.photo) $("homeAvatar").src=data.photo;
+ else $("homeAvatar").src="logo.png";
 }
 
-onAuthStateChanged(auth,user => {
-  if(user) {
-    $("loginScreen").classList.add("hidden");
-    $("profileScreen").classList.remove("hidden");
-    $("userEmail").textContent = user.email || user.phoneNumber || "LIVORA User";
-  } else {
-    $("profileScreen").classList.add("hidden");
-    $("loginScreen").classList.remove("hidden");
-  }
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
+ if(!user){
+  showScreen("loginScreen");
+  return;
+ }
+ const data=getSavedProfile();
+ if(data && data.nickname && data.birthdate && data.gender && data.country){
+  showHome(data);
+ }else{
+  showScreen("profileScreen");
+  $("nickname").value=user.displayName||"";
+ }
 });
 
-// Five-second opening screen
-setTimeout(() => {
-  $("splash").classList.add("hidden");
-},5000);
+window.chooseLogin=method=>{
+ selectedMethod=method;
+ $("termsModal").classList.remove("hidden");
+};
 
+window.closeTerms=()=> $("termsModal").classList.add("hidden");
+
+window.acceptTerms=async()=>{
+ $("termsModal").classList.add("hidden");
+ if(selectedMethod==="google") await googleLogin();
+ if(selectedMethod==="facebook") await facebookLogin();
+ if(selectedMethod==="email") $("emailModal").classList.remove("hidden");
+ if(selectedMethod==="phone") $("phoneModal").classList.remove("hidden");
+};
+
+async function googleLogin(){
+ try{
+  await signInWithPopup(auth,new GoogleAuthProvider());
+ }catch(e){alert(errorText(e))}
+}
+
+async function facebookLogin(){
+ try{
+  await signInWithPopup(auth,new FacebookAuthProvider());
+ }catch(e){alert(errorText(e))}
+}
+
+window.toggleEmailMode=()=>{
+ emailMode=emailMode==="signup"?"login":"signup";
+ $("emailTitle").textContent=emailMode==="signup"?"Create Account":"Welcome Back";
+ $("emailSubmit").textContent=emailMode==="signup"?"Create Account":"Login";
+ $("emailSwitch").textContent=emailMode==="signup"?"Already have an account? Login":"New user? Create Account";
+ $("emailMessage").textContent="";
+};
+
+window.emailAction=async()=>{
+ const email=$("emailInput").value.trim();
+ const password=$("passwordInput").value;
+ if(!email||!password){$("emailMessage").textContent="Enter email and password.";return}
+ try{
+  $("emailMessage").textContent="Please wait...";
+  if(emailMode==="signup") await createUserWithEmailAndPassword(auth,email,password);
+  else await signInWithEmailAndPassword(auth,email,password);
+  $("emailModal").classList.add("hidden");
+ }catch(e){$("emailMessage").textContent=errorText(e)}
+};
+
+window.forgotPassword=async()=>{
+ const email=$("emailInput").value.trim();
+ if(!email){$("emailMessage").textContent="Enter your email first.";return}
+ try{
+  await sendPasswordResetEmail(auth,email);
+  $("emailMessage").textContent="Password reset email sent.";
+ }catch(e){$("emailMessage").textContent=errorText(e)}
+};
+
+window.sendOTP=async()=>{
+ const phone=$("phoneInput").value.trim();
+ if(!/^\+[1-9]\d{7,14}$/.test(phone)){
+  $("phoneMessage").textContent="Use international format, e.g. +923001234567";
+  return;
+ }
+ try{
+  if(!recaptchaVerifier){
+   recaptchaVerifier=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"});
+  }
+  $("phoneMessage").textContent="Sending OTP...";
+  confirmationResult=await signInWithPhoneNumber(auth,phone,recaptchaVerifier);
+  $("otpArea").classList.remove("hidden");
+  $("phoneMessage").textContent="OTP sent. Check your SMS.";
+ }catch(e){
+  $("phoneMessage").textContent=errorText(e);
+  if(recaptchaVerifier){try{await recaptchaVerifier.clear()}catch(x){}recaptchaVerifier=null}
+ }
+};
+
+window.verifyOTP=async()=>{
+ try{
+  if(!confirmationResult) throw new Error("Please request an OTP first.");
+  await confirmationResult.confirm($("otpInput").value.trim());
+  $("phoneModal").classList.add("hidden");
+ }catch(e){$("phoneMessage").textContent=errorText(e)}
+};
+
+window.closePhone=async()=>{
+ $("phoneModal").classList.add("hidden");
+ confirmationResult=null;
+ $("otpArea").classList.add("hidden");
+ $("phoneInput").value="";
+ $("otpInput").value="";
+ if(recaptchaVerifier){try{await recaptchaVerifier.clear()}catch(e){}recaptchaVerifier=null}
+};
+
+window.closeModal=id=>$(id).classList.add("hidden");
+
+window.previewPhoto=event=>{
+ const file=event.target.files[0];
+ if(!file)return;
+ if(!file.type.startsWith("image/")){alert("Please select an image.");return}
+ if(file.size>2*1024*1024){alert("Choose an image smaller than 2 MB.");return}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  photoData=reader.result;
+  $("avatarPreview").innerHTML="";
+  const img=document.createElement("img");
+  img.src=photoData;
+  $("avatarPreview").appendChild(img);
+ };
+ reader.readAsDataURL(file);
+};
+
+window.saveProfile=async()=>{
+ const nickname=$("nickname").value.trim();
+ const birthdate=$("birthdate").value;
+ const gender=$("gender").value;
+ const country=$("country").value;
+
+ if(nickname.length<2){$("profileMessage").textContent="Please enter a nickname (at least 2 characters).";return}
+ if(!birthdate){$("profileMessage").textContent="Please select your date of birth.";return}
+ if(new Date(birthdate+"T00:00:00")>new Date()){
+  $("profileMessage").textContent="Date of birth cannot be in the future.";return
+ }
+ if(!gender){$("profileMessage").textContent="Please select your gender.";return}
+ if(!country){$("profileMessage").textContent="Please select your country.";return}
+ if(!currentUser){$("profileMessage").textContent="Please login again.";return}
+
+ const data={nickname,birthdate,gender,country,photo:photoData};
+
+ try{
+  $("profileMessage").textContent="Saving profile...";
+  await updateProfile(currentUser,{displayName:nickname,photoURL:photoData||null});
+  localStorage.setItem(profileKey(),JSON.stringify(data));
+  showHome(data);
+ }catch(e){
+  $("profileMessage").textContent="Could not save profile: "+e.message;
+ }
+};
+
+window.profileBack=async()=>{
+ if(currentUser){
+  await signOut(auth);
+ }
+};
+
+window.openMyProfile=()=>{
+ const data=getSavedProfile();
+ if(!data)return;
+ showScreen("profileScreen");
+ showProfileData(data);
+};
+
+window.comingSoon=name=>alert(name+" feature is not connected yet. We will build it next.");
+
+window.showInfo=name=>alert(name+" will be published before the public launch.");
+
+window.logout=async()=>await signOut(auth);
+
+function errorText(e){
+ const map={
+  "auth/unauthorized-domain":"Website domain is not authorized in Firebase.",
+  "auth/operation-not-allowed":"This login provider is not enabled in Firebase.",
+  "auth/invalid-credential":"Incorrect email or password.",
+  "auth/email-already-in-use":"This email already has an account.",
+  "auth/weak-password":"Password must be at least 6 characters.",
+  "auth/popup-closed-by-user":"Login popup was closed.",
+  "auth/too-many-requests":"Too many attempts. Try again later.",
+  "auth/quota-exceeded":"SMS limit reached. Try again later."
+ };
+ return map[e.code]||e.message||"Something went wrong.";
+}
+
+setTimeout(()=>{
+ $("splash").classList.add("hidden");
+ if(!currentUser) showScreen("loginScreen");
+},2500);
 </script>
 </body>
 </html>
