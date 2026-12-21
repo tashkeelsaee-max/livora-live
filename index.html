@@ -4,23 +4,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#4820c8">
 <title>LIVORA - Your World. Your Stage.</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#fff;color:#20133c}
+body{font-family:Arial,sans-serif;background:#fff;color:#211536}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-.screen{min-height:100vh;width:100%;background:#fff}
+
+/* SPLASH */
+#splash{
+ position:fixed;inset:0;background:#100b20;z-index:5000;
+ display:flex;align-items:center;justify-content:center
+}
+#splash img{width:100%;height:100%;object-fit:cover}
 
 /* LOGIN */
 .login-screen{
  min-height:100vh;display:flex;align-items:center;
  justify-content:center;padding:25px;
  background:radial-gradient(circle at top,#34205b,#100b20 75%);
- color:white;
+ color:white
 }
 .login-box{width:100%;max-width:390px;text-align:center}
 .login-logo{width:140px;height:140px;object-fit:contain}
@@ -47,16 +53,9 @@ button{cursor:pointer}
 .terms{font-size:11px;color:#b9abc9;margin-top:25px;line-height:1.8}
 .terms span{color:#ff9edb;cursor:pointer}
 
-/* SPLASH */
-#splash{
- position:fixed;inset:0;background:#100b20;z-index:1000;
- display:flex;align-items:center;justify-content:center
-}
-#splash img{width:100%;height:100%;object-fit:cover}
-
 /* MODALS */
 .modal{
- position:fixed;inset:0;background:#0009;z-index:2000;
+ position:fixed;inset:0;background:#0009;z-index:3000;
  display:flex;align-items:center;justify-content:center;padding:18px
 }
 .modal-card{
@@ -71,9 +70,7 @@ button{cursor:pointer}
  border-radius:12px;background:#faf9fd;color:#24163c;outline:none
 }
 .field:focus{border-color:#9b4ce9}
-.action{
- border:0;border-radius:12px;padding:14px;font-weight:bold
-}
+.action{border:0;border-radius:12px;padding:14px;font-weight:bold}
 .primary{
  background:linear-gradient(90deg,#762cf1,#f02fa5);
  color:white;width:100%;padding:16px;border:0;border-radius:14px;
@@ -84,52 +81,57 @@ button{cursor:pointer}
 .message{font-size:13px;color:#d13d8d;margin-top:12px;line-height:1.5}
 .switch{font-size:13px;color:#8c38cf;margin-top:15px;cursor:pointer}
 
-/* PROFILE SCREEN */
-.profile-screen{min-height:100vh;background:white;overflow:hidden}
+/* PROFILE */
+.profile-screen{
+ min-height:100vh;background:white;overflow-x:hidden
+}
 .profile-hero{
- height:455px;position:relative;overflow:hidden;
- background:linear-gradient(130deg,#3814a5,#5735e9 55%,#a125df);
+ width:100%;
+ height:46vw;
+ min-height:190px;
+ max-height:350px;
+ position:relative;
+ overflow:hidden;
+ background-color:#4820c8;
+ background-image:url("profile-banner.png");
+ background-repeat:no-repeat;
+ background-size:cover;
+ background-position:center top;
  border-radius:0 0 50% 8% / 0 0 12% 8%;
- color:white;text-align:center
 }
 .hero-back{
- position:absolute;left:25px;top:35px;color:white;
- background:transparent;border:0;font-size:32px
+ position:absolute;left:20px;top:20px;z-index:5;
+ color:white;background:transparent;border:0;font-size:34px;
+ text-shadow:0 2px 8px #0006
 }
-.hero-logo{position:relative;z-index:2;padding-top:25px}
-.hero-logo img{width:55px;height:55px;object-fit:contain;vertical-align:middle}
-.hero-logo strong{font-size:35px;letter-spacing:3px;vertical-align:middle}
-.hero-art{
- position:absolute;bottom:0;left:0;width:100%;height:330px;
- display:flex;align-items:flex-end;justify-content:center;
- font-size:150px;letter-spacing:-30px;
- text-shadow:0 8px 20px #170b4d88
-}
-.hero-art span:first-child{transform:translateY(4px)}
-.hero-art span:last-child{transform:translateY(0)}
 .profile-content{
- position:relative;margin-top:-5px;padding:24px 22px 35px;
- max-width:650px;margin-left:auto;margin-right:auto
+ position:relative;
+ padding:25px 22px 35px;
+ max-width:650px;
+ margin:0 auto;
 }
-.profile-heading{font-size:27px;font-weight:800;margin-bottom:8px}
+.profile-heading{
+ font-size:27px;font-weight:800;margin-bottom:8px;
+ padding-right:100px
+}
 .profile-heading span{
  background:linear-gradient(90deg,#7134ed,#ed32ae);
  -webkit-background-clip:text;color:transparent
 }
 .profile-sub{color:#777080;font-size:15px}
 .avatar-wrap{
- position:absolute;right:24px;top:-12px;
- width:95px;height:95px
+ position:absolute;right:25px;top:-18px;width:95px;height:95px
 }
 .avatar{
  width:90px;height:90px;border-radius:50%;background:#f0eff2;
  display:flex;align-items:center;justify-content:center;
- overflow:hidden;color:#bbb;font-size:43px
+ overflow:hidden;color:#aaa;font-size:43px
 }
 .avatar img{width:100%;height:100%;object-fit:cover}
 .camera{
- position:absolute;right:0;bottom:0;width:33px;height:33px;
- border:0;border-radius:50%;background:#7035eb;color:white
+ position:absolute;right:0;bottom:0;width:34px;height:34px;
+ border:0;border-radius:50%;background:#7035eb;color:white;
+ font-size:17px
 }
 .progress{display:flex;justify-content:center;gap:8px;margin:25px 0}
 .progress span{width:35px;height:9px;border-radius:10px;background:#e5e1eb}
@@ -140,7 +142,7 @@ button{cursor:pointer}
  padding:0 15px;margin:12px 0;min-height:65px;
  box-shadow:0 2px 8px #27134b05
 }
-.form-icon{font-size:22px;color:#7836e9;width:24px}
+.form-icon{font-size:22px;color:#7836e9;width:24px;flex-shrink:0}
 .form-row label{font-size:14px;color:#655d75;min-width:90px}
 .form-row input,.form-row select{
  border:0;background:transparent;outline:none;
@@ -185,9 +187,7 @@ button{cursor:pointer}
 .section-title{display:flex;justify-content:space-between;padding:17px 17px 12px}
 .section-title h2{font-size:20px}
 .section-title span{color:#df2ba5;font-size:13px}
-.video-grid{
- display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 13px
-}
+.video-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 13px}
 .video-card{
  height:160px;border-radius:16px;overflow:hidden;
  display:flex;align-items:flex-end;padding:12px;color:white;
@@ -219,6 +219,14 @@ button{cursor:pointer}
 .bottom-nav .create{
  width:54px;height:54px;border-radius:50%;color:white;
  background:linear-gradient(120deg,#8538f1,#f02fa5);font-size:28px
+}
+
+@media(max-width:380px){
+ .profile-content{padding-left:15px;padding-right:15px}
+ .form-row{gap:8px;padding:0 10px}
+ .form-row label{min-width:78px;font-size:12px}
+ .form-row input,.form-row select{font-size:13px}
+ .profile-heading{font-size:23px}
 }
 </style>
 </head>
@@ -263,18 +271,15 @@ button{cursor:pointer}
  </div>
 </section>
 
-<!-- PROFILE SETUP -->
+<!-- PROFILE -->
 <section id="profileScreen" class="screen profile-screen hidden">
+
  <div class="profile-hero">
   <button class="hero-back" onclick="profileBack()">‹</button>
-  <div class="hero-logo">
-   <img src="logo.png" alt="">
-   <strong>LIVORA</strong>
-  </div>
-  <div class="hero-art"><span>🎤</span><span>🎧</span></div>
  </div>
 
  <div class="profile-content">
+
   <div class="profile-heading">Complete <span>Your Profile</span></div>
   <p class="profile-sub">Let everyone know you better</p>
 
@@ -326,21 +331,18 @@ button{cursor:pointer}
   </div>
 
   <button class="primary" onclick="saveProfile()">Continue →</button>
-  <p class="profile-note">
-   Your profile details help people recognize you on LIVORA.
-   Please enter accurate information.
-  </p>
+  <p class="profile-note">Please enter accurate information to complete your LIVORA profile.</p>
   <div class="message" id="profileMessage"></div>
  </div>
 </section>
 
-<!-- HOME DASHBOARD -->
+<!-- HOME -->
 <section id="homeScreen" class="screen home-screen hidden">
  <header class="home-header">
   <div class="brand">▶ LIVORA</div>
   <div class="header-actions">
-   <button onclick="alert('Search coming soon')">⌕</button>
-   <button onclick="alert('Notifications coming soon')">♧</button>
+   <button onclick="comingSoon('Search')">⌕</button>
+   <button onclick="comingSoon('Notifications')">♧</button>
    <img id="homeAvatar" class="header-avatar" src="logo.png" alt="Profile">
   </div>
  </header>
@@ -380,7 +382,10 @@ button{cursor:pointer}
  </div>
 
  <div class="upload-banner">
-  <div><h2>Create & Upload</h2><p style="font-size:12px;margin-top:5px">Share with the world</p></div>
+  <div>
+   <h2>Create & Upload</h2>
+   <p style="font-size:12px;margin-top:5px">Share with the world</p>
+  </div>
   <button onclick="comingSoon('Video Upload')">＋ Upload</button>
  </div>
 
@@ -400,12 +405,12 @@ button{cursor:pointer}
   <p>Before continuing, please agree to LIVORA's Terms of Service and Privacy Policy. Use the platform responsibly.</p>
   <div class="modal-actions">
    <button class="action secondary" onclick="closeTerms()">Cancel</button>
-   <button class="action primary" style="margin:0" onclick="acceptTerms()">Accept</button>
+   <button class="primary" style="margin:0" onclick="acceptTerms()">Accept</button>
   </div>
  </div>
 </div>
 
-<!-- EMAIL LOGIN -->
+<!-- EMAIL -->
 <div id="emailModal" class="modal hidden">
  <div class="modal-card">
   <h2 id="emailTitle">Create Account</h2>
@@ -419,7 +424,7 @@ button{cursor:pointer}
  </div>
 </div>
 
-<!-- PHONE LOGIN -->
+<!-- PHONE -->
 <div id="phoneModal" class="modal hidden">
  <div class="modal-card">
   <h2>Mobile Login</h2>
@@ -473,7 +478,7 @@ function showScreen(id){
 }
 
 function profileKey(){
- return currentUser ? "livora_profile_"+currentUser.uid : "";
+ return currentUser?"livora_profile_"+currentUser.uid:"";
 }
 
 function getSavedProfile(){
@@ -487,18 +492,19 @@ function showProfileData(data){
  $("gender").value=data.gender||"";
  $("country").value=data.country||"Pakistan";
  photoData=data.photo||"";
+ $("avatarPreview").innerHTML="";
  if(photoData){
-  $("avatarPreview").innerHTML="";
   const img=document.createElement("img");
   img.src=photoData;
   $("avatarPreview").appendChild(img);
+ }else{
+  $("avatarPreview").textContent="👤";
  }
 }
 
 function showHome(data){
  showScreen("homeScreen");
- if(data.photo) $("homeAvatar").src=data.photo;
- else $("homeAvatar").src="logo.png";
+ $("homeAvatar").src=data.photo||"logo.png";
 }
 
 onAuthStateChanged(auth,user=>{
@@ -508,7 +514,7 @@ onAuthStateChanged(auth,user=>{
   return;
  }
  const data=getSavedProfile();
- if(data && data.nickname && data.birthdate && data.gender && data.country){
+ if(data&&data.nickname&&data.birthdate&&data.gender&&data.country){
   showHome(data);
  }else{
   showScreen("profileScreen");
@@ -588,7 +594,10 @@ window.sendOTP=async()=>{
   $("phoneMessage").textContent="OTP sent. Check your SMS.";
  }catch(e){
   $("phoneMessage").textContent=errorText(e);
-  if(recaptchaVerifier){try{await recaptchaVerifier.clear()}catch(x){}recaptchaVerifier=null}
+  if(recaptchaVerifier){
+   try{await recaptchaVerifier.clear()}catch(x){}
+   recaptchaVerifier=null;
+  }
  }
 };
 
@@ -606,10 +615,11 @@ window.closePhone=async()=>{
  $("otpArea").classList.add("hidden");
  $("phoneInput").value="";
  $("otpInput").value="";
- if(recaptchaVerifier){try{await recaptchaVerifier.clear()}catch(e){}recaptchaVerifier=null}
+ if(recaptchaVerifier){
+  try{await recaptchaVerifier.clear()}catch(e){}
+  recaptchaVerifier=null;
+ }
 };
-
-window.closeModal=id=>$(id).classList.add("hidden");
 
 window.previewPhoto=event=>{
  const file=event.target.files[0];
@@ -646,7 +656,10 @@ window.saveProfile=async()=>{
 
  try{
   $("profileMessage").textContent="Saving profile...";
-  await updateProfile(currentUser,{displayName:nickname,photoURL:photoData||null});
+  await updateProfile(currentUser,{
+   displayName:nickname,
+   photoURL:null
+  });
   localStorage.setItem(profileKey(),JSON.stringify(data));
   showHome(data);
  }catch(e){
@@ -655,9 +668,7 @@ window.saveProfile=async()=>{
 };
 
 window.profileBack=async()=>{
- if(currentUser){
-  await signOut(auth);
- }
+ if(currentUser) await signOut(auth);
 };
 
 window.openMyProfile=()=>{
@@ -667,11 +678,13 @@ window.openMyProfile=()=>{
  showProfileData(data);
 };
 
-window.comingSoon=name=>alert(name+" feature is not connected yet. We will build it next.");
+window.comingSoon=name=>{
+ alert(name+" feature is not connected yet. We will build it next.");
+};
 
-window.showInfo=name=>alert(name+" will be published before the public launch.");
-
-window.logout=async()=>await signOut(auth);
+window.showInfo=name=>{
+ alert(name+" will be published before the public launch.");
+};
 
 function errorText(e){
  const map={
