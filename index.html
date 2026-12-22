@@ -1,561 +1,266 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#2811a7">
-<title>LIVORA | Your World. Your Stage.</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#7047e8">
+<title>LIVORA — Your world. Your stage.</title>
 <style>
 :root{
- --purple:#6428ed;
- --pink:#ed28c0;
- --blue:#0878e8;
- --teal:#00cdbb;
- --ink:#191333;
- --muted:#777487;
- --line:#e4e1ee;
+ --purple:#7047e8;--pink:#f04e9b;--blue:#4388f5;
+ --bg:#f7f6fc;--card:#fff;--text:#24213a;--muted:#8c899e;
+ --line:#eeeaf7;--green:#20bd91;--shadow:0 8px 28px #33205d12;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{
- font-family:Arial,Helvetica,sans-serif;
- background:#fff;color:var(--ink);
- min-height:100vh;
-}
-button,input,select{font:inherit}
-button{cursor:pointer}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
 .hidden{display:none!important}
-
-/* Splash */
-#splash{
- position:fixed;inset:0;z-index:5000;
- background:#120b25;
- display:flex;align-items:center;justify-content:center;
-}
-#splash img{width:100%;height:100%;object-fit:cover}
-.splash-loader{
- position:absolute;bottom:12%;width:100px;height:4px;
- background:#ffffff55;border-radius:20px;overflow:hidden;
-}
-.splash-loader:after{
- content:"";display:block;width:40%;height:100%;
- background:#fff;border-radius:20px;
- animation:loading 1s infinite ease-in-out;
-}
-@keyframes loading{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
-
-/* Screen transitions */
-.screen{
- min-height:100vh;
- animation:screenIn .55s cubic-bezier(.2,.8,.2,1) both;
-}
-@keyframes screenIn{
- from{opacity:0;transform:translateY(18px)}
- to{opacity:1;transform:translateY(0)}
-}
-
-/* Login */
-.login-screen{
- min-height:100vh;display:flex;align-items:center;
- justify-content:center;padding:25px;color:white;
- background:
- radial-gradient(circle at 15% 15%,#6324d9 0,transparent 38%),
- radial-gradient(circle at 90% 80%,#b523b8 0,transparent 35%),
- linear-gradient(145deg,#100b26,#211044 55%,#100b26);
-}
-.login-box{width:100%;max-width:390px;text-align:center}
-.login-logo{width:125px;height:125px;object-fit:contain}
-.brand{
- font-size:39px;font-weight:900;letter-spacing:5px;
- background:linear-gradient(90deg,#16e4d1,#8d64ff,#ff55c9);
- -webkit-background-clip:text;color:transparent;
-}
-.tagline{color:#d7cce9;margin:9px 0 28px}
-.login-btn{
- width:100%;height:54px;border:0;border-radius:14px;
- margin:8px 0;background:#fff;color:#24173a;
- display:flex;align-items:center;justify-content:center;
- gap:12px;font-weight:700;
- transition:transform .2s,box-shadow .2s;
-}
-.login-btn:active{transform:scale(.97)}
-.login-btn img{width:25px;height:25px;object-fit:contain}
-.more{font-size:13px;color:#c9bbd9;margin:22px 0 12px}
-.extra{display:flex;justify-content:center;gap:12px}
-.extra-btn{
- background:#281b3b;color:white;border:1px solid #66517b;
- border-radius:12px;padding:13px;display:flex;
- align-items:center;gap:8px;
-}
-.extra-btn img{width:23px;height:23px;object-fit:contain}
-.terms{font-size:11px;color:#b9abc9;margin-top:25px;line-height:1.8}
-.terms span{color:#ff9edb;cursor:pointer}
-
-/* Profile screen */
-.profile-screen{background:white;overflow:hidden}
-.profile-hero{
- position:relative;width:100%;
- height:49vw;min-height:205px;max-height:360px;
- background-color:#2410a3;
- background-image:url("profile-banner.png");
- background-size:cover;background-position:center top;
- background-repeat:no-repeat;
- border-radius:0 0 48% 7% / 0 0 12% 7%;
-}
-
-/* Animated back button placed over banner */
-.back-button{
- position:absolute;z-index:10;
- top:18px;left:20px;
- width:55px;height:55px;border-radius:50%;
- border:1px solid #ffffff90;
- color:white;
- background:linear-gradient(145deg,#8c4affdd,#2610aadd);
- box-shadow:0 5px 22px #2810a955,inset 0 1px 5px #ffffff55;
- display:flex;align-items:center;justify-content:center;
- backdrop-filter:blur(8px);
- animation:backFloat 2.5s ease-in-out infinite;
- transition:transform .25s,box-shadow .25s;
-}
-.back-button:active{
- transform:scale(.82) translateX(-5px);
- box-shadow:0 0 25px #8c4aff;
-}
-.back-button svg{width:25px;height:25px}
-@keyframes backFloat{
- 0%,100%{transform:translateX(0)}
- 50%{transform:translateX(-4px)}
-}
-
-.profile-content{
- position:relative;padding:25px 22px 35px;
- max-width:650px;margin:0 auto;
-}
-.profile-heading{
- font-size:29px;font-weight:850;
- margin-bottom:8px;padding-right:95px;
- letter-spacing:-.7px;
-}
-.profile-heading span{
- background:linear-gradient(90deg,#00aeb5,#7134ed,#d42eb8);
- -webkit-background-clip:text;color:transparent;
-}
-.profile-sub{color:#777080;font-size:15px}
-.avatar-wrap{
- position:absolute;right:25px;top:-22px;
- width:94px;height:94px;
-}
-.avatar{
- width:90px;height:90px;border-radius:50%;
- background:#f0eff5;border:3px solid #e9e4f5;
- display:flex;align-items:center;justify-content:center;
- overflow:hidden;color:#aaa;font-size:43px;
- box-shadow:0 4px 16px #27134b15;
-}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.camera{
- position:absolute;right:-1px;bottom:-1px;
- width:35px;height:35px;border:3px solid white;
- border-radius:50%;background:linear-gradient(135deg,#04cbbb,#7134ed);
- color:white;font-size:16px;
-}
-.progress{
- display:flex;justify-content:center;align-items:center;
- gap:7px;margin:27px 0 28px;
-}
-.progress span{
- width:35px;height:9px;border-radius:20px;
- background:#e4e1ec;transition:all .3s;
-}
-.progress span:first-child{
- background:linear-gradient(90deg,#00cdbb,#7134ed);
- width:38px;
-}
-.form-row{
- display:flex;align-items:center;gap:12px;
- border:1.5px solid var(--line);border-radius:19px;
- padding:0 14px;margin:12px 0;
- min-height:68px;background:#fff;
- box-shadow:0 3px 12px #21133306;
- transition:border .2s,box-shadow .2s;
-}
-.form-row:focus-within{
- border-color:#8a50ee;
- box-shadow:0 0 0 3px #8242ed12;
-}
-.form-icon{
- font-size:23px;color:#087d9e;width:27px;
- flex-shrink:0;text-align:center;
-}
-.form-row label{
- font-size:14px;color:#625c72;
- min-width:105px;
-}
-.form-row input,.form-row select{
- border:0;background:transparent;outline:none;
- color:#201735;font-weight:650;
- min-width:0;flex:1;width:100%;font-size:15px;
-}
-.form-row input::placeholder{color:#aaa5b4;font-weight:400}
-.form-row select{appearance:auto}
-.form-row input[type="date"]{color-scheme:light}
-.primary{
- width:100%;border:0;border-radius:50px;
- padding:19px 16px;margin-top:18px;
- color:white;font-size:19px;font-weight:750;
- background:linear-gradient(100deg,#00d7bd,#1679ef,#7629ed,#e52bb7);
- background-size:200% 100%;
- box-shadow:0 10px 23px #8139e833;
- transition:transform .2s,background-position .5s;
-}
-.primary:active{transform:scale(.97)}
-.primary:hover{background-position:100% 0}
-.profile-note{
- font-size:11px;color:#92899c;line-height:1.5;
- margin-top:13px;text-align:center;
-}
-.message{font-size:13px;color:#d13d8d;margin-top:12px;line-height:1.5}
-
-/* Home screen */
-.home-screen{background:#faf8ff;min-height:100vh;padding-bottom:85px}
-.home-header{
- height:75px;display:flex;align-items:center;
- justify-content:space-between;padding:0 17px;background:white;
-}
-.home-header .brand{font-size:26px;letter-spacing:2px}
-.header-actions{display:flex;gap:15px;align-items:center}
-.header-actions button{border:0;background:transparent;font-size:23px;color:#25153f}
-.header-avatar{width:39px;height:39px;border-radius:50%;object-fit:cover;background:#eee}
-.home-hero{
- margin:12px;border-radius:25px;min-height:220px;padding:25px 20px;
- background:linear-gradient(120deg,#c5fff3,#d9c8ff,#f6c8ed);
- display:flex;align-items:center;justify-content:space-between;gap:10px;
- overflow:hidden;
-}
-.home-hero h1{font-size:27px;color:#34125f;line-height:1.2}
-.home-hero h1 span{font-size:38px;color:#8525d5}
-.home-hero p{margin-top:8px;color:#482d65;font-size:13px}
-.hero-buttons{display:flex;flex-direction:column;gap:8px}
-.hero-buttons button{
- border:0;border-radius:30px;padding:11px 15px;color:white;
- background:linear-gradient(90deg,#7134ed,#d72aa7);font-weight:bold;
-}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:12px}
-.category{
- background:white;border-radius:15px;padding:14px 4px;text-align:center;
- box-shadow:0 3px 14px #26134b0a;color:#281542;font-size:12px;font-weight:bold;
-}
-.category b{display:block;font-size:25px;margin-bottom:6px}
-.section-title{display:flex;justify-content:space-between;padding:17px 17px 12px}
-.section-title h2{font-size:20px}
-.section-title span{color:#df2ba5;font-size:13px}
-.video-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 13px}
-.video-card{
- height:160px;border-radius:16px;overflow:hidden;
- display:flex;align-items:flex-end;padding:12px;color:white;font-weight:bold;
- background:linear-gradient(145deg,#5638a7,#f06dbb);
-}
-.video-card:nth-child(2){background:linear-gradient(145deg,#167c9d,#7bd4e9)}
-.video-card:nth-child(3){background:linear-gradient(145deg,#e68c33,#6d367f)}
-.video-card:nth-child(4){background:linear-gradient(145deg,#e83d93,#5732b2)}
-.upload-banner{
- margin:20px 13px;padding:20px;border-radius:20px;
- background:linear-gradient(90deg,#00bfb3,#8140ed,#ec4caf);
- color:white;display:flex;align-items:center;justify-content:space-between;gap:10px;
-}
-.upload-banner button{
- border:0;border-radius:25px;background:white;color:#d32e9c;
- padding:12px;font-weight:bold;
-}
-.bottom-nav{
- position:fixed;bottom:0;left:0;right:0;height:72px;background:white;
- box-shadow:0 -3px 18px #24133b12;
- display:flex;justify-content:space-around;align-items:center;z-index:50;
-}
-.bottom-nav button{
- border:0;background:transparent;color:#514267;
- display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;
-}
-.bottom-nav b{font-size:22px}
-.bottom-nav .active{color:#df2ba5}
-.bottom-nav .create{
- width:54px;height:54px;border-radius:50%;color:white;
- background:linear-gradient(120deg,#00cdbb,#8538f1,#f02fa5);font-size:28px;
-}
-
-/* Modals */
-.modal{
- position:fixed;inset:0;background:#0009;z-index:3000;
- display:flex;align-items:center;justify-content:center;padding:18px;
-}
-.modal-card{
- width:100%;max-width:390px;background:white;color:#24163c;
- border-radius:20px;padding:25px;text-align:center;
- max-height:90vh;overflow:auto;
- animation:modalIn .3s ease both;
-}
-@keyframes modalIn{
- from{opacity:0;transform:translateY(20px) scale(.97)}
- to{opacity:1;transform:translateY(0) scale(1)}
-}
-.modal-card h2{margin-bottom:12px}
-.modal-card p{font-size:13px;line-height:1.6;color:#655b70}
-.field{
- width:100%;padding:15px;margin:8px 0;border:1px solid #e2dced;
- border-radius:12px;background:#faf9fd;color:#24163c;outline:none;
-}
-.field:focus{border-color:#9b4ce9}
-.modal-actions{display:flex;gap:10px;margin-top:20px}
-.action{border:0;border-radius:12px;padding:14px;font-weight:bold}
-.secondary{background:#eee9f3;color:#443451;flex:1}
-.switch{font-size:13px;color:#8c38cf;margin-top:15px;cursor:pointer}
-
-@media(max-width:380px){
- .profile-content{padding-left:15px;padding-right:15px}
- .form-row{gap:8px;padding:0 10px}
- .form-row label{min-width:83px;font-size:12px}
- .form-row input,.form-row select{font-size:13px}
- .profile-heading{font-size:24px}
- .avatar-wrap{right:17px}
- .profile-sub{font-size:13px}
-}
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
-}
+.screen{display:none;min-height:100vh;padding-bottom:85px}
+.screen.active{display:block}
+#splash{position:fixed;inset:0;background:linear-gradient(145deg,#4c2db7,#8a4de9,#ed63ad);z-index:99;display:flex;align-items:center;justify-content:center;color:white;text-align:center}
+.splash-logo{width:105px;height:105px;object-fit:contain;border-radius:28px;animation:float 2s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #f04e9b22}}
+@keyframes arrow{50%{transform:translateX(-5px)}}
+.page{max-width:650px;margin:auto;padding:18px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{font-size:25px;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,var(--purple),var(--pink));background-clip:text;color:transparent}
+.muted{color:var(--muted);font-size:13px}
+h1,h2,h3,p{margin-top:0}
+h2{font-size:21px}
+h3{font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.btn{padding:13px 17px;border-radius:14px;font-weight:750;background:linear-gradient(100deg,var(--purple),var(--pink));color:white}
+.btn:active{transform:scale(.98)}
+.btn.secondary{background:#f1edff;color:var(--purple)}
+.btn.light{background:white;color:var(--purple);border:1px solid var(--line)}
+.btn.danger{background:#fff0f3;color:#df4771}
+.btn.full{width:100%}
+.field{margin:13px 0}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;padding:14px;border:1px solid var(--line);border-radius:13px;background:#fbfaff;outline:none;color:var(--text)}
+.field input:focus,.field select:focus{border-color:var(--purple)}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pill{font-size:11px;font-weight:800;padding:6px 10px;border-radius:20px;background:#f1edff;color:var(--purple)}
+.avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#eee}
+.avatar.big{width:86px;height:86px;border:4px solid white;box-shadow:var(--shadow)}
+.iconbtn{width:40px;height:40px;border-radius:13px;background:white;color:var(--purple);font-size:19px;box-shadow:var(--shadow)}
+#login{background:linear-gradient(150deg,#f5f0ff,#fff7fb);padding:30px 20px}
+.login-wrap{max-width:420px;margin:35px auto}
+.login-logo{width:100px;height:100px;object-fit:contain;display:block;margin:0 auto 18px}
+.login-title{text-align:center;font-size:30px;font-weight:900}
+.login-sub{text-align:center;color:var(--muted);margin-bottom:28px}
+.social{width:100%;padding:13px;border:1px solid var(--line);border-radius:14px;background:white;margin:6px 0;font-weight:700;color:var(--text)}
+.social img{width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-right:10px}
+.profile-hero{height:230px;background:#542db6 url("profile-banner.png") center/cover no-repeat;border-radius:0 0 45% 8% / 0 0 12% 8%;position:relative}
+.back-button{position:absolute;top:18px;left:16px;width:43px;height:43px;border-radius:50%;background:#ffffffed;color:#6336c9;box-shadow:0 5px 18px #160b3c33;display:grid;place-items:center;animation:arrow 2s infinite}
+.back-button svg{width:23px;height:23px}
+.profile-body{max-width:550px;margin:-20px auto 0;position:relative;padding:18px}
+.upload-avatar{display:flex;align-items:center;gap:15px;margin-bottom:20px}
+.upload-avatar label{display:block;background:#f1edff;color:var(--purple);padding:10px 13px;border-radius:12px;font-size:13px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stat strong{display:block;font-size:19px}
+.stat span{font-size:11px;color:var(--muted)}
+.hero-card{background:linear-gradient(115deg,#6235cf,#a34bd9,#ed5c9b);color:white;border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.hero-card .btn{background:white;color:#7540c8}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:23px 0 12px}
+.section-title h3{margin:0}
+.live-card{border-radius:18px;overflow:hidden;background:white;box-shadow:var(--shadow);border:1px solid var(--line)}
+.live-cover{height:130px;background:linear-gradient(135deg,#6841ce,#f071a8);display:flex;align-items:center;justify-content:center;font-size:44px;color:white;position:relative}
+.live-tag{position:absolute;top:10px;left:10px;background:#ef3d76;color:white;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:900}
+.live-info{padding:11px}
+.live-info strong{font-size:13px}
+.live-info small{display:block;color:var(--muted);margin-top:5px}
+.room-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.feature{background:white;border-radius:16px;padding:13px 4px;text-align:center;box-shadow:var(--shadow);font-size:12px;font-weight:700}
+.feature span{display:block;font-size:25px;margin-bottom:7px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffef;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:20}
+.nav-item{background:transparent;color:#9993ad;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:55px}
+.nav-item span{font-size:21px}
+.nav-item.active{color:var(--purple)}
+.modal{position:fixed;inset:0;background:#17102788;z-index:60;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal-box{width:100%;max-width:430px;background:white;border-radius:23px;padding:22px;max-height:88vh;overflow:auto;animation:fade .25s}
+.close{float:right;background:#f4f0fb;color:#7050bd;border-radius:50%;width:32px;height:32px}
+.list-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.list-row:last-child{border:0}
+.list-row .grow{flex:1}
+.badge-live{color:#ed3c76;font-size:11px;font-weight:900}
+.wallet-number{font-size:30px;font-weight:900;margin:12px 0}
+.notice{padding:12px;border-radius:13px;background:#fff8e8;color:#8c6820;font-size:12px;line-height:1.6}
+#toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#26213a;color:white;padding:12px 18px;border-radius:14px;z-index:100;font-size:13px;display:none;max-width:90%;text-align:center}
+@media(min-width:650px){.page{padding:24px}.profile-body{padding:24px}}
 </style>
 </head>
-
 <body>
 
 <div id="splash">
- <img src="openit.png" alt="LIVORA">
- <div class="splash-loader"></div>
+ <div>
+  <img src="openit.png" class="splash-logo" onerror="this.style.display='none'">
+  <div style="font-size:36px;font-weight:950;letter-spacing:3px;margin-top:15px">LIVORA</div>
+  <p style="opacity:.85">Your world. Your stage.</p>
+ </div>
 </div>
 
 <!-- LOGIN -->
-<section id="loginScreen" class="screen login-screen hidden">
- <div class="login-box">
-  <img src="logo.png" class="login-logo" alt="LIVORA">
-  <div class="brand">LIVORA</div>
-  <p class="tagline">Your world. Your stage.</p>
-
-  <button class="login-btn" onclick="chooseLogin('google')">
-   <img src="google.jpg" alt=""> Continue with Google
-  </button>
-  <button class="login-btn" onclick="chooseLogin('facebook')">
-   <img src="facebook.png" alt=""> Continue with Facebook
-  </button>
-  <button class="login-btn" onclick="chooseLogin('email')">
-   <img src="Instagram.jpg" alt=""> Continue with Email
-  </button>
-
-  <div class="more">More Login Methods</div>
-  <div class="extra">
-   <button class="extra-btn" onclick="comingSoon('TikTok')">
-    <img src="tiktok.png" alt=""> TikTok
-   </button>
-   <button class="extra-btn" onclick="chooseLogin('phone')">
-    <img src="mobilelogo.png" alt=""> Mobile
-   </button>
+<section id="login" class="screen">
+ <div class="login-wrap">
+  <img src="logo.png" class="login-logo" onerror="this.style.display='none'">
+  <div class="login-title">Welcome to LIVORA</div>
+  <p class="login-sub">Your world. Your stage.</p>
+  <div class="card">
+   <button class="social" onclick="googleLogin()"><img src="google.jpg"> Continue with Google</button>
+   <button class="social" onclick="openEmail()">✉️ Continue with Email</button>
+   <button class="social" onclick="openPhone()">📱 Continue with Phone</button>
+   <button class="social" onclick="comingSoon('Facebook login')"><img src="facebook.png"> Continue with Facebook</button>
+   <button class="social" onclick="comingSoon('TikTok login')"><img src="tiktok.png"> Continue with TikTok</button>
+   <p class="muted" style="text-align:center;margin:15px 0 0">By continuing, you agree to our Terms & Privacy Policy.</p>
+   <div class="row" style="justify-content:center;margin-top:10px">
+    <button class="btn secondary" onclick="showTerms()">Terms</button>
+    <button class="btn secondary" onclick="showPrivacy()">Privacy</button>
+   </div>
   </div>
-
-  <div class="terms">
-   By continuing, you agree to our
-   <span onclick="showInfo('Terms of Service')">Terms of Service</span>
-   and <span onclick="showInfo('Privacy Policy')">Privacy Policy</span>.
-  </div>
+  <p class="muted" style="text-align:center">© LIVORA</p>
  </div>
 </section>
 
 <!-- PROFILE -->
-<section id="profileScreen" class="screen profile-screen hidden">
-
+<section id="profile" class="screen" style="padding-bottom:25px">
  <div class="profile-hero">
-  <button class="back-button" onclick="profileBack()" aria-label="Back to login">
-   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-    stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M15 18l-6-6 6-6"/>
-   </svg>
+  <button class="back-button" onclick="profileBack()" aria-label="Back">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
   </button>
  </div>
-
- <div class="profile-content">
-
-  <div class="profile-heading">Complete <span>Your Profile</span></div>
-  <p class="profile-sub">Let everyone know you better</p>
-
-  <div class="avatar-wrap">
-   <div class="avatar" id="avatarPreview">👤</div>
-   <button class="camera" onclick="document.getElementById('photoInput').click()">📷</button>
-   <input type="file" id="photoInput" accept="image/*" hidden onchange="previewPhoto(event)">
+ <div class="profile-body">
+  <h2>Complete your profile</h2>
+  <p class="muted">Set up your LIVORA identity.</p>
+  <div class="card">
+   <div class="upload-avatar">
+    <img id="profileAvatar" class="avatar big" src="mobilelogo.png">
+    <div><strong>Your profile photo</strong><br><label for="avatarFile" style="display:inline-block;margin-top:8px">Upload photo</label><input id="avatarFile" type="file" accept="image/*" hidden onchange="uploadAvatar(event)"></div>
+   </div>
+   <div class="field"><label>Nickname</label><input id="nickname" maxlength="24" placeholder="Enter your nickname"></div>
+   <div class="field"><label>Date of birth</label><input id="dob" type="date"></div>
+   <div class="field"><label>Gender</label><select id="gender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+   <div class="field"><label>Country</label><select id="country"><option value="">Select country</option><option>Pakistan</option><option>India</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>United Kingdom</option><option>United States</option><option>Bangladesh</option><option>Other</option></select></div>
+   <button class="btn full" onclick="saveProfile()">Continue to LIVORA →</button>
   </div>
-
-  <div class="progress">
-   <span></span><span></span><span></span>
-  </div>
-
-  <div class="form-row">
-   <span class="form-icon">♙</span>
-   <label for="nickname">Nickname</label>
-   <input id="nickname" type="text" maxlength="25" placeholder="Enter nickname">
-  </div>
-
-  <div class="form-row">
-   <span class="form-icon">▦</span>
-   <label for="birthdate">Date of Birth</label>
-   <input id="birthdate" type="date">
-  </div>
-
-  <div class="form-row">
-   <span class="form-icon">⚥</span>
-   <label for="gender">Gender</label>
-   <select id="gender">
-    <option value="">Select Gender</option>
-    <option value="Male">Male</option>
-    <option value="Female">Female</option>
-    <option value="Other">Other</option>
-    <option value="Prefer not to say">Prefer not to say</option>
-   </select>
-  </div>
-
-  <div class="form-row">
-   <span class="form-icon">◎</span>
-   <label for="country">Country</label>
-   <select id="country">
-    <option value="Pakistan">Pakistan</option>
-    <option value="India">India</option>
-    <option value="United Arab Emirates">United Arab Emirates</option>
-    <option value="Saudi Arabia">Saudi Arabia</option>
-    <option value="United Kingdom">United Kingdom</option>
-    <option value="United States">United States</option>
-    <option value="Bangladesh">Bangladesh</option>
-    <option value="Other">Other</option>
-   </select>
-  </div>
-
-  <button class="primary" id="continueButton" onclick="saveProfile()">
-   Continue&nbsp; →
-  </button>
-
-  <p class="profile-note">Complete your details to enter the LIVORA community.</p>
-  <div class="message" id="profileMessage"></div>
  </div>
 </section>
 
 <!-- HOME -->
-<section id="homeScreen" class="screen home-screen hidden">
- <header class="home-header">
-  <div class="brand">▶ LIVORA</div>
-  <div class="header-actions">
-   <button onclick="comingSoon('Search')">⌕</button>
-   <button onclick="comingSoon('Notifications')">♧</button>
-   <img id="homeAvatar" class="header-avatar" src="logo.png" alt="Profile">
+<section id="home" class="screen">
+ <div class="page">
+  <div class="topbar">
+   <div><div class="brand">LIVORA</div><div class="muted">Your world. Your stage.</div></div>
+   <div class="row">
+    <button class="iconbtn" onclick="openWallet()">🪙</button>
+    <button class="iconbtn" onclick="openNotifications()">🔔</button>
+   </div>
   </div>
- </header>
-
- <div class="home-hero">
-  <div>
-   <h1>Welcome to<br><span>LIVORA</span></h1>
-   <p>Your World. Your Stage.</p>
+  <div class="hero-card">
+   <div class="row between"><div><div style="font-size:12px;opacity:.8">WELCOME BACK</div><h2 id="homeName" style="margin:5px 0">Creator</h2><div style="font-size:12px">Go live. Meet people. Shine.</div></div><img id="homeAvatar" class="avatar" src="mobilelogo.png"></div>
+   <div class="row" style="margin-top:17px">
+    <button class="btn" onclick="openLiveSetup()">＋ Go Live</button>
+    <button class="btn" onclick="openVoiceSetup()">🎙 Voice Room</button>
+   </div>
   </div>
-  <div class="hero-buttons">
-   <button onclick="comingSoon('Watch')">▶ Watch</button>
-   <button onclick="comingSoon('Create')">▣ Create</button>
-   <button onclick="comingSoon('Share')">↗ Share</button>
-   <button onclick="comingSoon('Earn')">◉ Earn</button>
+  <div class="section-title"><h3>Explore LIVORA</h3><span class="muted">Discover</span></div>
+  <div class="feature-grid">
+   <button class="feature" onclick="openLiveSetup()"><span>📹</span>Go Live</button>
+   <button class="feature" onclick="openVoiceSetup()"><span>🎙️</span>Voice Room</button>
+   <button class="feature" onclick="openBattles()"><span>⚔️</span>PK Battle</button>
+   <button class="feature" onclick="openFriends()"><span>👥</span>Friends</button>
+   <button class="feature" onclick="openMessages()"><span>💬</span>Messages</button>
+   <button class="feature" onclick="openRankings()"><span>🏆</span>Rankings</button>
+   <button class="feature" onclick="openWallet()"><span>💎</span>Wallet</button>
+   <button class="feature" onclick="openProfilePage()"><span>👤</span>My Profile</button>
   </div>
+  <div class="section-title"><h3>Popular Live Rooms</h3><button class="btn secondary" onclick="showScreen('discover')">See all</button></div>
+  <div id="homeRooms" class="room-grid"></div>
+  <div class="section-title"><h3>Recommended for you</h3></div>
+  <div class="card row"><div style="font-size:30px">🌟</div><div class="grow"><strong>Make new friends</strong><div class="muted">Join rooms and meet creators.</div></div><button class="btn secondary" onclick="showScreen('discover')">Explore</button></div>
  </div>
-
- <div class="categories">
-  <div class="category"><b>⌂</b>For You</div>
-  <div class="category"><b>▷</b>Videos</div>
-  <div class="category"><b>◉</b>Live</div>
-  <div class="category"><b>ϟ</b>Shorts</div>
-  <div class="category"><b>♧</b>Groups</div>
-  <div class="category"><b>▣</b>Shop</div>
-  <div class="category"><b>◉</b>Earn</div>
-  <div class="category"><b>☆</b>Games</div>
- </div>
-
- <div class="section-title">
-  <h2>🔥 Popular Now</h2><span>See All ›</span>
- </div>
-
- <div class="video-grid">
-  <div class="video-card">▶ Travel & Nature</div>
-  <div class="video-card">▶ Cute Moments</div>
-  <div class="video-card">▶ Entertainment</div>
-  <div class="video-card">▶ Music & Talent</div>
- </div>
-
- <div class="upload-banner">
-  <div>
-   <h2>Create & Upload</h2>
-   <p style="font-size:12px;margin-top:5px">Share with the world</p>
-  </div>
-  <button onclick="comingSoon('Video Upload')">＋ Upload</button>
- </div>
-
- <nav class="bottom-nav">
-  <button class="active"><b>⌂</b>Home</button>
-  <button onclick="comingSoon('Explore')"><b>⌕</b>Explore</button>
-  <button class="create" onclick="comingSoon('Create')">＋</button>
-  <button onclick="comingSoon('Earn')"><b>▥</b>Earn</button>
-  <button onclick="openMyProfile()"><b>♙</b>Profile</button>
- </nav>
 </section>
 
-<!-- TERMS POPUP -->
-<div id="termsModal" class="modal hidden">
- <div class="modal-card">
-  <h2>Welcome to LIVORA</h2>
-  <p>Before continuing, please agree to LIVORA's Terms of Service and Privacy Policy. Use the platform responsibly.</p>
-  <div class="modal-actions">
-   <button class="action secondary" onclick="closeTerms()">Cancel</button>
-   <button class="primary" style="margin:0" onclick="acceptTerms()">Accept</button>
+<!-- DISCOVER -->
+<section id="discover" class="screen">
+ <div class="page">
+  <div class="topbar"><h2>Discover</h2><button class="iconbtn" onclick="openSearch()">⌕</button></div>
+  <div class="row" style="overflow:auto;gap:8px;margin-bottom:16px">
+   <button class="btn secondary" onclick="renderRooms('All')">All</button><button class="btn secondary" onclick="renderRooms('Live')">Live</button><button class="btn secondary" onclick="renderRooms('Voice')">Voice</button><button class="btn secondary" onclick="renderRooms('PK')">PK</button>
+  </div>
+  <div id="discoverRooms" class="room-grid"></div>
+  <div class="notice" style="margin-top:18px">Live rooms shown here are demonstration rooms until a real-time streaming and room service is connected.</div>
+ </div>
+</section>
+
+<!-- FRIENDS -->
+<section id="friends" class="screen">
+ <div class="page">
+  <div class="topbar"><h2>Friends</h2><button class="iconbtn" onclick="openSearch()">⌕</button></div>
+  <div class="card"><h3>Find your people</h3><p class="muted">Discover creators and connect with them.</p><button class="btn full" onclick="openSearch()">Find users</button></div>
+  <div class="section-title"><h3>Suggested creators</h3></div>
+  <div id="suggestedUsers"></div>
+ </div>
+</section>
+
+<!-- MESSAGES -->
+<section id="messages" class="screen">
+ <div class="page">
+  <div class="topbar"><h2>Messages</h2><button class="iconbtn" onclick="openSearch()">＋</button></div>
+  <div class="card"><div style="font-size:35px;text-align:center">💬</div><h3 style="text-align:center">Your conversations</h3><p class="muted" style="text-align:center">Your chats will appear here when messaging is connected to the backend.</p><button class="btn full" onclick="openSearch()">Find a creator</button></div>
+ </div>
+</section>
+
+<!-- PROFILE PAGE -->
+<section id="myprofile" class="screen">
+ <div class="page">
+  <div class="topbar"><h2>My Profile</h2><button class="iconbtn" onclick="openSettings()">⚙️</button></div>
+  <div class="card" style="text-align:center">
+   <img id="myAvatar" class="avatar big" src="mobilelogo.png">
+   <h2 id="myName" style="margin:10px 0 4px">Creator</h2>
+   <div class="muted" id="myCountry">LIVORA Creator</div>
+   <div class="stats" style="margin-top:20px">
+    <div class="stat"><strong id="followingCount">0</strong><span>Following</span></div>
+    <div class="stat"><strong id="followerCount">0</strong><span>Followers</span></div>
+    <div class="stat"><strong>0</strong><span>Likes</span></div>
+   </div>
+   <button class="btn secondary full" style="margin-top:17px" onclick="editProfile()">Edit Profile</button>
+  </div>
+  <div class="card">
+   <div class="list-row" onclick="openWallet()"><span>💎</span><div class="grow">My Wallet</div>›</div>
+   <div class="list-row" onclick="openRankings()"><span>🏆</span><div class="grow">My Rankings</div>›</div>
+   <div class="list-row" onclick="openFriends()"><span>👥</span><div class="grow">Friends & Following</div>›</div>
+   <div class="list-row" onclick="openSettings()"><span>⚙️</span><div class="grow">Settings</div>›</div>
   </div>
  </div>
-</div>
+</section>
 
-<!-- EMAIL POPUP -->
-<div id="emailModal" class="modal hidden">
- <div class="modal-card">
-  <h2 id="emailTitle">Create Account</h2>
-  <input class="field" id="emailInput" type="email" placeholder="Email address">
-  <input class="field" id="passwordInput" type="password" placeholder="Password (minimum 6 characters)">
-  <button class="primary" id="emailSubmit" onclick="emailAction()">Create Account</button>
-  <div class="switch" id="emailSwitch" onclick="toggleEmailMode()">Already have an account? Login</div>
-  <div class="switch" onclick="forgotPassword()">Forgot password?</div>
-  <div class="message" id="emailMessage"></div>
-  <button class="action secondary" style="width:100%;margin-top:15px" onclick="closeModal('emailModal')">Close</button>
- </div>
-</div>
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav hidden" id="bottomNav">
+ <button class="nav-item active" data-screen="home" onclick="showScreen('home')"><span>⌂</span>Home</button>
+ <button class="nav-item" data-screen="discover" onclick="showScreen('discover')"><span>🌐</span>Discover</button>
+ <button class="nav-item" data-screen="friends" onclick="showScreen('friends')"><span>👥</span>Friends</button>
+ <button class="nav-item" data-screen="messages" onclick="showScreen('messages')"><span>💬</span>Messages</button>
+ <button class="nav-item" data-screen="myprofile" onclick="showScreen('myprofile')"><span>👤</span>Profile</button>
+</nav>
 
-<!-- PHONE POPUP -->
-<div id="phoneModal" class="modal hidden">
- <div class="modal-card">
-  <h2>Mobile Login</h2>
-  <p>Enter your mobile number with country code.</p>
-  <input class="field" id="phoneInput" type="tel" placeholder="+923001234567">
-  <div id="recaptcha-container" style="display:flex;justify-content:center;margin:12px 0"></div>
-  <button class="primary" onclick="sendOTP()">Send OTP</button>
-  <div id="otpArea" class="hidden">
-   <input class="field" id="otpInput" placeholder="Enter OTP">
-   <button class="primary" onclick="verifyOTP()">Verify OTP</button>
-  </div>
-  <div class="message" id="phoneMessage"></div>
-  <button class="action secondary" style="width:100%;margin-top:15px" onclick="closePhone()">Close</button>
- </div>
-</div>
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="modal-box" id="modalContent"></div></div>
+<div id="toast"></div>
+<div id="recaptcha-container"></div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-
 import {
- getAuth,GoogleAuthProvider,FacebookAuthProvider,signInWithPopup,
- createUserWithEmailAndPassword,signInWithEmailAndPassword,
- sendPasswordResetEmail,signInWithPhoneNumber,RecaptchaVerifier,
- onAuthStateChanged,signOut,updateProfile
+ getAuth,GoogleAuthProvider,signInWithPopup,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,sendPasswordResetEmail,signOut,onAuthStateChanged,
+ updateProfile,RecaptchaVerifier,signInWithPhoneNumber
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 const firebaseConfig={
@@ -564,352 +269,189 @@ const firebaseConfig={
  projectId:"livora-d8d94",
  storageBucket:"livora-d8d94.firebasestorage.app",
  messagingSenderId:"688563069074",
- appId:"1:688563069074:web:fc5bf11d13f9299465864b",
+ appId:"1:688563069074:web:fc5bf11d13f9299465864",
  measurementId:"G-15QCR6MFKW"
 };
-
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
+let currentUser=null,avatarData=localStorage.getItem("livoraAvatar")||"mobilelogo.png";
+let profile=JSON.parse(localStorage.getItem("livoraProfile")||"null");
+let confirmation=null,recaptcha=null;
 
-let selectedMethod="";
-let emailMode="signup";
-let confirmationResult=null;
-let recaptchaVerifier=null;
-let currentUser=null;
-let photoData="";
-
+const demoRooms=[
+ {name:"Music & Chill",host:"Ayesha",type:"Live",emoji:"🎤",viewers:128},
+ {name:"Friends Hangout",host:"Ali",type:"Voice",emoji:"🎧",viewers:76},
+ {name:"PK Challenge",host:"Team Stars",type:"PK",emoji:"⚔️",viewers:210},
+ {name:"Night Vibes",host:"Sara",type:"Live",emoji:"🌙",viewers:54},
+ {name:"Fun Zone",host:"Hamza",type:"Voice",emoji:"🎙️",viewers:92},
+ {name:"Creator Arena",host:"LIVORA",type:"PK",emoji:"🏆",viewers:180}
+];
+const demoUsers=["Ayesha","Ali","Sara","Hamza","Zara","Ahmed"];
 const $=id=>document.getElementById(id);
-
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").style.display="none",2800)}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function showScreen(id){
- ["loginScreen","profileScreen","homeScreen"].forEach(s=>{
-  $(s).classList.add("hidden");
- });
- const screen=$(id);
- screen.classList.remove("hidden");
- screen.style.animation="none";
- void screen.offsetWidth;
- screen.style.animation="";
+ document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
+ $(id)?.classList.add("active");
+ const appScreens=["home","discover","friends","messages","myprofile"];
+ $("bottomNav").classList.toggle("hidden",!appScreens.includes(id));
+ document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active",n.dataset.screen===id));
+ window.scrollTo(0,0);
+ if(id==="home")renderHome();
+ if(id==="discover")renderRooms("All");
+ if(id==="friends")renderSuggested();
+ if(id==="myprofile")renderProfile();
 }
+window.showScreen=showScreen;
+function openModal(html){$("modalContent").innerHTML=html;$("modal").classList.remove("hidden")}
+window.closeModal=()=>{$("modal").classList.add("hidden")};
 
-function profileKey(){
- return currentUser?"livora_profile_"+currentUser.uid:"";
+function showApp(){
+ if(!currentUser)return showScreen("login");
+ profile=JSON.parse(localStorage.getItem("livoraProfile")||"null");
+ if(!profile || !profile.nickname || !profile.country || !profile.gender || !profile.dob){showScreen("profile");return}
+ showScreen("home");
 }
-
-function getSavedProfile(){
- try{
-  return JSON.parse(localStorage.getItem(profileKey())||"null");
- }catch(e){return null}
-}
-
-function showHome(data){
- showScreen("homeScreen");
- $("homeAvatar").src=data.photo||"logo.png";
-}
-
-function showProfileData(data){
- $("nickname").value=data.nickname||"";
- $("birthdate").value=data.birthdate||"";
- $("gender").value=data.gender||"";
- $("country").value=data.country||"Pakistan";
- photoData=data.photo||"";
- $("avatarPreview").innerHTML="";
- if(photoData){
-  const img=document.createElement("img");
-  img.src=photoData;
-  $("avatarPreview").appendChild(img);
- }else{
-  $("avatarPreview").textContent="👤";
- }
-}
-
 onAuthStateChanged(auth,user=>{
  currentUser=user;
- if(!user){
-  showScreen("loginScreen");
-  return;
- }
- const data=getSavedProfile();
- if(data&&data.nickname&&data.birthdate&&data.gender&&data.country){
-  showHome(data);
- }else{
-  showScreen("profileScreen");
-  $("nickname").value=user.displayName||"";
- }
+ if(user)showApp();
+ else{ $("bottomNav").classList.add("hidden");showScreen("login");}
 });
+setTimeout(()=>$("splash").classList.add("hidden"),1800);
 
-/* Login actions */
-window.chooseLogin=method=>{
- selectedMethod=method;
- $("termsModal").classList.remove("hidden");
+window.googleLogin=async()=>{
+ try{await signInWithPopup(auth,new GoogleAuthProvider())}
+ catch(e){toast(e.message||"Google login failed")}
 };
-
-window.closeTerms=()=>{
- $("termsModal").classList.add("hidden");
-};
-
-window.acceptTerms=async()=>{
- $("termsModal").classList.add("hidden");
-
- if(selectedMethod==="google")await googleLogin();
- if(selectedMethod==="facebook")await facebookLogin();
- if(selectedMethod==="email")$("emailModal").classList.remove("hidden");
- if(selectedMethod==="phone")$("phoneModal").classList.remove("hidden");
-};
-
-async function googleLogin(){
+window.openEmail=()=>openModal(`
+ <button class="close" onclick="closeModal()">×</button><h2>Email Login</h2>
+ <div class="field"><label>Email</label><input id="authEmail" type="email" placeholder="you@example.com"></div>
+ <div class="field"><label>Password</label><input id="authPassword" type="password" placeholder="Password"></div>
+ <button class="btn full" onclick="emailLogin(false)">Login</button>
+ <button class="btn secondary full" style="margin-top:8px" onclick="emailLogin(true)">Create account</button>
+ <button class="social" onclick="resetPassword()">Forgot password?</button>`);
+window.emailLogin=async create=>{
+ const email=$("authEmail").value.trim(),password=$("authPassword").value;
+ if(!email||password.length<6)return toast("Enter a valid email and password (6+ characters).");
  try{
-  await signInWithPopup(auth,new GoogleAuthProvider());
- }catch(e){alert(errorText(e))}
-}
-
-async function facebookLogin(){
- try{
-  await signInWithPopup(auth,new FacebookAuthProvider());
- }catch(e){alert(errorText(e))}
-}
-
-/* Email login/signup */
-window.toggleEmailMode=()=>{
- emailMode=emailMode==="signup"?"login":"signup";
- $("emailTitle").textContent=emailMode==="signup"?"Create Account":"Welcome Back";
- $("emailSubmit").textContent=emailMode==="signup"?"Create Account":"Login";
- $("emailSwitch").textContent=emailMode==="signup"?
- "Already have an account? Login":"New user? Create Account";
- $("emailMessage").textContent="";
+  if(create)await createUserWithEmailAndPassword(auth,email,password);
+  else await signInWithEmailAndPassword(auth,email,password);
+  closeModal();
+ }catch(e){toast(e.message)}
 };
-
-window.emailAction=async()=>{
- const email=$("emailInput").value.trim();
- const password=$("passwordInput").value;
-
- if(!email||!password){
-  $("emailMessage").textContent="Enter email and password.";
-  return;
- }
- try{
-  $("emailMessage").textContent="Please wait...";
-  if(emailMode==="signup"){
-   await createUserWithEmailAndPassword(auth,email,password);
-  }else{
-   await signInWithEmailAndPassword(auth,email,password);
-  }
-  $("emailModal").classList.add("hidden");
- }catch(e){
-  $("emailMessage").textContent=errorText(e);
- }
+window.resetPassword=async()=>{
+ const email=$("authEmail").value.trim();if(!email)return toast("Enter your email first.");
+ try{await sendPasswordResetEmail(auth,email);toast("Password reset email sent.")}catch(e){toast(e.message)}
 };
-
-window.forgotPassword=async()=>{
- const email=$("emailInput").value.trim();
- if(!email){
-  $("emailMessage").textContent="Enter your email first.";
-  return;
- }
- try{
-  await sendPasswordResetEmail(auth,email);
-  $("emailMessage").textContent="Password reset email sent.";
- }catch(e){
-  $("emailMessage").textContent=errorText(e);
- }
-};
-
-/* Phone OTP */
+window.openPhone=()=>openModal(`
+ <button class="close" onclick="closeModal()">×</button><h2>Phone Login</h2>
+ <div class="field"><label>Phone number with country code</label><input id="phoneNumber" placeholder="+923001234567"></div>
+ <div id="phoneRecaptcha"></div>
+ <button class="btn full" onclick="sendOTP()">Send OTP</button>
+ <div class="field"><label>Verification code</label><input id="otpCode" placeholder="6-digit code"></div>
+ <button class="btn secondary full" onclick="verifyOTP()">Verify OTP</button>`);
 window.sendOTP=async()=>{
- const phone=$("phoneInput").value.trim();
- if(!/^\+[1-9]\d{7,14}$/.test(phone)){
-  $("phoneMessage").textContent="Use international format, e.g. +923001234567";
-  return;
- }
+ const phone=$("phoneNumber").value.trim();
+ if(!phone.startsWith("+"))return toast("Use country code, e.g. +92.");
  try{
-  if(!recaptchaVerifier){
-   recaptchaVerifier=new RecaptchaVerifier(auth,"recaptcha-container",{
-    size:"normal"
-   });
-  }
-  $("phoneMessage").textContent="Sending OTP...";
-  confirmationResult=await signInWithPhoneNumber(auth,phone,recaptchaVerifier);
-  $("otpArea").classList.remove("hidden");
-  $("phoneMessage").textContent="OTP sent. Check your SMS.";
- }catch(e){
-  $("phoneMessage").textContent=errorText(e);
-  if(recaptchaVerifier){
-   try{await recaptchaVerifier.clear()}catch(x){}
-   recaptchaVerifier=null;
-  }
- }
+  if(recaptcha)recaptcha.clear();
+  recaptcha=new RecaptchaVerifier(auth,"phoneRecaptcha",{size:"normal"});
+  confirmation=await signInWithPhoneNumber(auth,phone,recaptcha);
+  toast("OTP sent. Check your phone.");
+ }catch(e){toast(e.message)}
 };
-
 window.verifyOTP=async()=>{
- try{
-  if(!confirmationResult)throw new Error("Please request an OTP first.");
-  await confirmationResult.confirm($("otpInput").value.trim());
-  $("phoneModal").classList.add("hidden");
- }catch(e){
-  $("phoneMessage").textContent=errorText(e);
- }
+ try{if(!confirmation)return toast("Send OTP first.");await confirmation.confirm($("otpCode").value.trim());closeModal()}
+ catch(e){toast("Incorrect OTP or verification failed.")}
 };
-
-window.closePhone=async()=>{
- $("phoneModal").classList.add("hidden");
- confirmationResult=null;
- $("otpArea").classList.add("hidden");
- $("phoneInput").value="";
- $("otpInput").value="";
- if(recaptchaVerifier){
-  try{await recaptchaVerifier.clear()}catch(e){}
-  recaptchaVerifier=null;
- }
+window.comingSoon=name=>toast(name+" setup is not connected yet.");
+window.profileBack=async()=>{
+ if(confirm("Go back to login and sign out?")){await signOut(auth);localStorage.removeItem("livoraProfile");}
 };
-
-/* Compress profile photo before saving */
-window.previewPhoto=event=>{
- const file=event.target.files[0];
- if(!file)return;
-
- if(!file.type.startsWith("image/")){
-  alert("Please select an image.");
-  return;
- }
- if(file.size>8*1024*1024){
-  alert("Choose an image smaller than 8 MB.");
-  return;
- }
-
+window.uploadAvatar=e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ if(file.size>5*1024*1024)return toast("Choose an image under 5 MB.");
  const reader=new FileReader();
  reader.onload=()=>{
-  const img=new Image();
-  img.onload=()=>{
-   const canvas=document.createElement("canvas");
-   const max=500;
-   const scale=Math.min(1,max/Math.max(img.width,img.height));
-   canvas.width=Math.round(img.width*scale);
-   canvas.height=Math.round(img.height*scale);
-   const ctx=canvas.getContext("2d");
+  const img=new Image();img.onload=()=>{
+   const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+   const scale=Math.min(1,400/Math.max(img.width,img.height));
+   canvas.width=img.width*scale;canvas.height=img.height*scale;
    ctx.drawImage(img,0,0,canvas.width,canvas.height);
-   photoData=canvas.toDataURL("image/jpeg",.72);
-
-   $("avatarPreview").innerHTML="";
-   const preview=document.createElement("img");
-   preview.src=photoData;
-   $("avatarPreview").appendChild(preview);
-  };
-  img.src=reader.result;
- };
- reader.readAsDataURL(file);
+   avatarData=canvas.toDataURL("image/jpeg",.8);
+   $("profileAvatar").src=avatarData;localStorage.setItem("livoraAvatar",avatarData);
+  };img.src=reader.result;
+ };reader.readAsDataURL(file);
 };
-
-/* Save editable profile */
 window.saveProfile=async()=>{
- const nickname=$("nickname").value.trim();
- const birthdate=$("birthdate").value;
- const gender=$("gender").value;
- const country=$("country").value;
-
- if(nickname.length<2){
-  $("profileMessage").textContent="Please enter a nickname (at least 2 characters).";
-  return;
- }
- if(!birthdate){
-  $("profileMessage").textContent="Please select your date of birth.";
-  return;
- }
- if(new Date(birthdate+"T00:00:00")>new Date()){
-  $("profileMessage").textContent="Date of birth cannot be in the future.";
-  return;
- }
- if(!gender){
-  $("profileMessage").textContent="Please select your gender.";
-  return;
- }
- if(!country){
-  $("profileMessage").textContent="Please select your country.";
-  return;
- }
- if(!currentUser){
-  $("profileMessage").textContent="Please login again.";
-  return;
- }
-
- const data={nickname,birthdate,gender,country,photo:photoData};
- const button=$("continueButton");
- button.disabled=true;
- button.textContent="Saving...";
-
- try{
-  await updateProfile(currentUser,{displayName:nickname});
-  localStorage.setItem(profileKey(),JSON.stringify(data));
-  $("profileMessage").textContent="";
-  showHome(data);
- }catch(e){
-  $("profileMessage").textContent="Could not save profile: "+e.message;
- }finally{
-  button.disabled=false;
-  button.innerHTML="Continue&nbsp; →";
- }
+ const nickname=$("nickname").value.trim(),dob=$("dob").value,gender=$("gender").value,country=$("country").value;
+ if(!nickname||!dob||!gender||!country)return toast("Please complete all profile fields.");
+ const birth=new Date(dob),age=(Date.now()-birth.getTime())/31557600000;
+ if(!Number.isFinite(age)||age<18)return toast("LIVORA is for users aged 18 and above.");
+ profile={nickname,dob,gender,country};
+ localStorage.setItem("livoraProfile",JSON.stringify(profile));
+ localStorage.setItem("livoraAvatar",avatarData);
+ try{if(currentUser)await updateProfile(currentUser,{displayName:nickname})}catch(e){}
+ showScreen("home");toast("Profile saved on this device.");
 };
-
-/* Animated back button */
-window.profileBack=async()=>{
- const btn=document.querySelector(".back-button");
- btn.style.transform="translateX(-14px) scale(.88)";
- btn.style.opacity=".65";
-
- await new Promise(resolve=>setTimeout(resolve,180));
-
- if(currentUser){
-  try{
-   await signOut(auth);
-  }catch(e){
-   alert(errorText(e));
-   btn.style.transform="";
-   btn.style.opacity="";
-  }
- }else{
-  showScreen("loginScreen");
- }
-};
-
-/* Profile editing */
-window.openMyProfile=()=>{
- const data=getSavedProfile();
- if(!data)return;
- showScreen("profileScreen");
- showProfileData(data);
-};
-
-window.comingSoon=name=>{
- alert(name+" feature is not connected yet. We will build it next.");
-};
-
-window.showInfo=name=>{
- alert(name+" will be published before the public launch.");
-};
-
-window.closeModal=id=>{
- $(id).classList.add("hidden");
-};
-
-function errorText(e){
- const map={
-  "auth/unauthorized-domain":"Website domain is not authorized in Firebase.",
-  "auth/operation-not-allowed":"This login provider is not enabled in Firebase.",
-  "auth/invalid-credential":"Incorrect email or password.",
-  "auth/email-already-in-use":"This email already has an account.",
-  "auth/weak-password":"Password must be at least 6 characters.",
-  "auth/popup-closed-by-user":"Login popup was closed.",
-  "auth/too-many-requests":"Too many attempts. Try again later.",
-  "auth/quota-exceeded":"SMS limit reached. Try again later."
- };
- return map[e.code]||e.message||"Something went wrong.";
+function renderHome(){
+ if(!profile)return;
+ $("homeName").textContent=profile.nickname;
+ $("homeAvatar").src=avatarData;
+ $("homeRooms").innerHTML=demoRooms.slice(0,4).map(roomCard).join("");
 }
-
-/* Splash timing */
-setTimeout(()=>{
- $("splash").classList.add("hidden");
- if(!currentUser)showScreen("loginScreen");
-},2500);
-
+function roomCard(r){return `<div class="live-card" onclick="openRoom('${safe(r.name)}')"><div class="live-cover"><span class="live-tag">${r.type==="Live"?"● LIVE":r.type.toUpperCase()}</span>${r.emoji}</div><div class="live-info"><strong>${safe(r.name)}</strong><small>${safe(r.host)} · 👁 ${r.viewers}</small></div></div>`}
+window.renderRooms=type=>{
+ const rooms=type==="All"?demoRooms:demoRooms.filter(r=>r.type===type);
+ $("discoverRooms").innerHTML=rooms.map(roomCard).join("")||"<p>No rooms available.</p>";
+};
+function renderSuggested(){
+ $("suggestedUsers").innerHTML=demoUsers.map((u,i)=>`<div class="list-row"><div class="avatar" style="display:grid;place-items:center;background:#eee8ff;font-size:22px">👤</div><div class="grow"><strong>${u}</strong><div class="muted">LIVORA Creator</div></div><button class="btn secondary" onclick="followUser('${u}',this)">Follow</button><button class="btn light" onclick="startCall('${u}')">Call</button></div>`).join("");
+}
+window.followUser=(name,btn)=>{btn.textContent=btn.textContent==="Follow"?"Following":"Follow";toast("Demo follow updated for "+name)};
+function renderProfile(){
+ if(!profile)return;
+ $("myAvatar").src=avatarData;$("myName").textContent=profile.nickname;$("myCountry").textContent=profile.country+" · "+profile.gender;
+}
+window.openProfilePage=()=>showScreen("myprofile");
+window.editProfile=()=>{
+ showScreen("profile");
+ $("nickname").value=profile?.nickname||"";
+ $("dob").value=profile?.dob||"";
+ $("gender").value=profile?.gender||"";
+ $("country").value=profile?.country||"";
+ $("profileAvatar").src=avatarData;
+};
+window.openLiveSetup=()=>openModal(`
+ <button class="close" onclick="closeModal()">×</button><h2>Start a Live</h2>
+ <div class="field"><label>Live title</label><input id="liveTitle" placeholder="My live room"></div>
+ <div class="field"><label>Category</label><select id="liveCategory"><option>Chatting</option><option>Music</option><option>Gaming</option><option>Entertainment</option></select></div>
+ <button class="btn full" onclick="startLive()">Create Live Room</button>
+ <p class="muted" style="margin-top:12px">Camera broadcasting needs a streaming provider and server-side room service.</p>`);
+window.startLive=()=>{
+ const title=$("liveTitle").value.trim()||"My Live Room";
+ closeModal();
+ openModal(`<button class="close" onclick="closeModal()">×</button><div class="hero-card" style="text-align:center"><div style="font-size:45px">📹</div><h2>${safe(title)}</h2><p>Live room preview</p></div><div class="notice">This is a room preview. Actual public video broadcasting is not connected yet.</div><button class="btn full" style="margin-top:14px" onclick="closeModal()">End Preview</button>`);
+};
+window.openVoiceSetup=()=>openModal(`<button class="close" onclick="closeModal()">×</button><h2>Create Voice Room</h2><div class="field"><label>Room name</label><input id="voiceTitle" placeholder="Friends voice room"></div><button class="btn full" onclick="startVoice()">Create Room</button><p class="muted" style="margin-top:12px">Real-time voice needs an audio service and signaling backend.</p>`);
+window.startVoice=()=>{let n=$("voiceTitle").value.trim()||"Voice Room";closeModal();openModal(`<button class="close" onclick="closeModal()">×</button><h2>🎙️ ${safe(n)}</h2><p class="muted">Voice room preview</p><div class="card" style="text-align:center;font-size:35px">🎤 🎧 🎤</div><div class="notice">Audio streaming is not connected yet.</div><button class="btn full" onclick="closeModal()">Leave Room</button>`)};
+window.openRoom=name=>{
+ const r=demoRooms.find(x=>x.name===name)||demoRooms[0];
+ openModal(`<button class="close" onclick="closeModal()">×</button><div class="hero-card" style="text-align:center"><div style="font-size:48px">${r.emoji}</div><h2>${safe(r.name)}</h2><p>${safe(r.host)} · ${r.viewers} viewers</p></div><div class="row" style="margin-top:14px"><button class="btn full" onclick="toast('Live streaming service not connected.')">Join Room</button><button class="btn secondary full" onclick="closeModal()">Close</button></div>`);
+};
+window.openBattles=()=>openModal(`<button class="close" onclick="closeModal()">×</button><h2>⚔️ PK Battles</h2><div class="grid2"><div class="card" style="text-align:center"><div style="font-size:35px">🧑</div><strong>You</strong><p class="muted">0 points</p></div><div class="card" style="text-align:center"><div style="font-size:35px">👤</div><strong>Opponent</strong><p class="muted">0 points</p></div></div><div class="notice">Challenge invitations, synchronized battles and score validation need a real-time backend.</div><button class="btn full" style="margin-top:14px" onclick="toast('Battle service is not connected yet.')">Invite Friend</button>`);
+window.openFriends=()=>showScreen("friends");
+window.openMessages=()=>showScreen("messages");
+window.openSearch=()=>openModal(`<button class="close" onclick="closeModal()">×</button><h2>Find Creators</h2><div class="field"><input id="searchName" placeholder="Search nickname"></div><button class="btn full" onclick="toast('User search requires the connected user database.')">Search</button>`);
+window.openWallet=()=>openModal(`<button class="close" onclick="closeModal()">×</button><h2>💎 My Wallet</h2><div class="hero-card"><div style="font-size:12px">DEMO BALANCE</div><div class="wallet-number">0 💎</div><p style="font-size:12px">No real coins or cash are stored here.</p></div><div class="grid2"><button class="btn secondary" onclick="toast('Secure coin purchase is not connected.')">Buy Coins</button><button class="btn secondary" onclick="toast('Gift service is not connected.')">Send Gifts</button></div><button class="btn full" style="margin-top:12px" onclick="toast('Withdrawals need verified earnings and a secure payout backend.')">Withdraw Earnings</button><p class="muted" style="margin-top:12px">Real money, coin balances, gifts and withdrawals must be verified by a secure backend. Never trust a balance stored in the browser.</p>`);
+window.openRankings=()=>openModal(`<button class="close" onclick="closeModal()">×</button><h2>🏆 Rankings</h2><div class="list-row"><strong>🥇</strong><div class="grow">Top Creator</div><strong>—</strong></div><div class="list-row"><strong>🥈</strong><div class="grow">Second Creator</div><strong>—</strong></div><div class="list-row"><strong>🥉</strong><div class="grow">Third Creator</div><strong>—</strong></div><p class="muted">Live rankings will appear after connecting verified server data.</p>`);
+window.openNotifications=()=>openModal(`<button class="close" onclick="closeModal()">×</button><h2>Notifications</h2><p class="muted">You have no new notifications.</p>`);
+window.startCall=name=>openModal(`<button class="close" onclick="closeModal()">×</button><h2>📞 Call ${safe(name)}</h2><div class="card" style="text-align:center;font-size:42px">📹</div><p class="muted">Video and audio calls require WebRTC and a signaling service.</p><button class="btn full" onclick="closeModal()">Close</button>`);
+window.openSettings=()=>openModal(`<button class="close" onclick="closeModal()">×</button><h2>Settings</h2><div class="list-row" onclick="showTerms()">Terms & Conditions</div><div class="list-row" onclick="showPrivacy()">Privacy Policy</div><div class="list-row" onclick="logout()">Sign out</div>`);
+window.logout=async()=>{closeModal();await signOut(auth);localStorage.removeItem("livoraProfile");toast("Signed out.")};
+window.showTerms=()=>openModal(`<button class="close" onclick="closeModal()">×</button><h2>Terms & Conditions</h2><p class="muted">Use LIVORA respectfully. Do not harass, threaten, impersonate, exploit or share illegal content. Users must be at least 18 years old. Virtual items and creator payouts require separate official terms and verified payment processing.</p>`);
+window.showPrivacy=()=>openModal(`<button class="close" onclick="closeModal()">×</button><h2>Privacy Policy</h2><p class="muted">LIVORA uses Firebase Authentication for account sign-in. Profile details in this version are stored locally on this device. A production privacy policy must explain data collection, storage, deletion, moderation and third-party services before public launch.</p>`);
+renderSuggested();
 </script>
 </body>
 </html>
-
